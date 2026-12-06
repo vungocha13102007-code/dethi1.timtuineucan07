@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang 3 - Bài Khóa 2 (课文二)</title>
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* === BẢNG MÀU PALETTE THEME === */
+      :root {
+        --brie: #e5dc11;
+        --parchment: #dfdac2;
+        --elise: #d4d3b3;
+        --sage: #80926f;
+        --tea-leaves: #4e5138;
+        --bg-main: #f5f4ee;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --shadow: 0 4px 15px rgba(78, 81, 56, 0.12);
+        --highlight-bg: #f2f1e6;
+        --highlight-border: var(--sage);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--tea-leaves);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUYỂN TRANG === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        border-bottom: 3px solid var(--sage);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        color: var(--parchment);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: var(--white);
+        box-shadow: 0 0 10px rgba(128, 146, 111, 0.5);
+        font-weight: 700;
+      }
+
+      /* === HEADER === */
+      header.page-header {
+        text-align: center;
+        padding: 15px 0 20px;
+      }
+
+      header.page-header h1 {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      header.page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      /* === SECTION CONTAINER === */
+      .section-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--elise);
+      }
+
+      .section-title {
+        font-size: 1.35rem;
+        color: var(--tea-leaves);
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* === BÀI KHÓA === */
+      .dialogue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dialogue-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        border-left: 5px solid var(--sage);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+      }
+
+      .dialogue-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background-color: var(--white);
+      }
+
+      .sentence-cn {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .speaker-tag {
+        background-color: var(--elise);
+        color: var(--tea-leaves);
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        margin-right: 8px;
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* === CÁC CHỮ VÀ Ô TÍCH LƯU Ý === */
+      .word-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4px 6px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background-color: transparent;
+        transition: all 0.25s ease;
+      }
+
+      .word-box:hover {
+        background-color: var(--parchment);
+      }
+
+      .word-box.highlighted {
+        background-color: var(--highlight-bg);
+        border-color: var(--highlight-border);
+        box-shadow: 0 2px 6px rgba(128, 146, 111, 0.25);
+      }
+
+      .word-box.highlighted .word-text {
+        font-weight: 900;
+        color: var(--tea-leaves);
+      }
+
+      .word-text {
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .note-checkbox-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+
+      .note-checkbox-label input[type="checkbox"] {
+        accent-color: var(--sage);
+        cursor: pointer;
+        width: 12px;
+        height: 12px;
+      }
+
+      .toggle-btn {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .toggle-btn.active {
+        transform: rotate(180deg);
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      /* Chi tiết dịch & ngữ pháp */
+      .dialogue-details {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease-out,
+          padding 0.3s ease;
+        background-color: rgba(223, 218, 194, 0.3);
+        border-top: 1px dashed var(--sage);
+        padding: 0 20px;
+      }
+
+      .dialogue-details.open {
+        max-height: 500px;
+        padding: 16px 20px;
+      }
+
+      .trans-pinyin {
+        font-size: 1.05rem;
+        color: var(--sage);
+        font-style: italic;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .trans-vi {
+        font-size: 1.05rem;
+        color: var(--tea-leaves);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .grammar-notes {
+        background-color: var(--white);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        border: 1px solid var(--elise);
+      }
+
+      /* === POPOVER TRA TỪ === */
+      .word-popover {
+        position: fixed;
+        display: none;
+        background: var(--tea-leaves);
+        color: var(--white);
+        padding: 12px 16px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        z-index: 10000;
+        pointer-events: none;
+        border: 1px solid var(--sage);
+      }
+
+      .pop-pinyin {
+        color: var(--parchment);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CỐ ĐỊNH CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item active">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>BÀI KHÓA 2 (课文二)</h1>
+        <p>（三）我听过钢琴协奏曲《黄河》</p>
+      </header>
+
+      <!-- PHẦN 3: TÔI ĐÃ TỪNG NGHE BẢN HÒA TẤU PIANO "HOÀNG HÀ" -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-music"></i> (三) 我听过钢琴协奏曲《黄河》 - Tôi
+          đã từng nghe bản hòa tấu Piano "Hoàng Hà"
+        </h2>
+
+        <div class="dialogue-list" id="dialoguePart3"></div>
+      </section>
+    </div>
+
+    <!-- POPOVER TRA TỪ -->
+    <div id="wordPopover" class="word-popover">
+      <div id="popPinyin" class="pop-pinyin"></div>
+      <div id="popPos"></div>
+      <div id="popMeaning"></div>
+    </div>
+
+    <script>
+      // Từ điển tra từ nhanh
+      const dictData = {
+        音乐迷: {
+          py: "yīnyuèmí",
+          pos: "Danh từ",
+          vi: "Người nghiện/mê âm nhạc",
+        },
+        音乐: { py: "yīnyuè", pos: "Danh từ", vi: "Âm nhạc" },
+        当然: { py: "dāngrán", pos: "Phó từ", vi: "Đương nhiên, tất nhiên" },
+        加拿大: { py: "Jiānádà", pos: "Danh từ riêng", vi: "Nước Canada" },
+        亲耳: { py: "qīn'ěr", pos: "Phó từ", vi: "Tận tai (nghe thấy)" },
+        钢琴家: { py: "gāngqínjiā", pos: "Danh từ", vi: "Nghệ sĩ piano" },
+        演奏: { py: "yǎnzòu", pos: "Động từ", vi: "Trình diễn / Diễn tấu" },
+        黄河: {
+          py: "Huáng Hé",
+          pos: "Danh từ riêng",
+          vi: "Sông Hoàng Hà / Bản hòa tấu Hoàng Hà",
+        },
+        极了: { py: "jí le", pos: "Phó từ", vi: "Cực kỳ, rất" },
+        一遍: {
+          py: "yí biàn",
+          pos: "Lượng từ",
+          vi: "Một lần (từ đầu đến cuối)",
+        },
+        小提琴: { py: "xiǎotíqín", pos: "Danh từ", vi: "Đàn Violin" },
+        协奏曲: { py: "xiézòuqǔ", pos: "Danh từ", vi: "Bản hòa tấu, Concerto" },
+        梁祝: {
+          py: "Liáng Zhù",
+          pos: "Danh từ riêng",
+          vi: "Lương Chúc (Lương Sơn Bá - Chúc Anh Đài)",
+        },
+        听说过: { py: "tīngshuō guo", pos: "Động từ", vi: "Từng nghe nói qua" },
+        好听: { py: "hǎotīng", pos: "Tính từ", vi: "Hay (âm thanh, bài hát)" },
+        光盘: { py: "guāngpán", pos: "Danh từ", vi: "Đĩa CD / DVD" },
+        借: { py: "jiè", pos: "Động từ", vi: "Vay, mượn, cho mượn" },
+        还: { py: "huán", pos: "Động từ", vi: "Trả lại" },
+        嘛: { py: "ma", pos: "Trợ từ", vi: "Mà (ngữ khí rõ ràng/hiển nhiên)" },
+      };
+
+      // Dữ liệu Phần 3 (Hình 1 & Hình 2)
+      const part3Data = [
+        {
+          speaker: "田芳",
+          words: [
+            "爱德华",
+            "，",
+            "你",
+            "说",
+            "你",
+            "是",
+            "个",
+            "音乐迷",
+            "，",
+            "你",
+            "听",
+            "过",
+            "中国",
+            "音乐",
+            "吗",
+            "？",
+          ],
+          pinyin:
+            "Àidéhuá, nǐ shuō nǐ shì gè yīnyuèmí, nǐ tīng guo Zhōngguó yīnyuè ma?",
+          translation:
+            "Edward, bạn nói bạn là một người mê âm nhạc, bạn đã từng nghe nhạc Trung Quốc chưa?",
+          grammar:
+            "Hậu tố '迷' chỉ người say mê cái gì đó (音乐迷 - người mê âm nhạc).",
+        },
+        {
+          speaker: "爱德华",
+          words: ["当然", "听", "过", "！"],
+          pinyin: "Dāngrán tīng guo!",
+          translation: "Đương nhiên là từng nghe rồi!",
+          grammar: "Phó từ '当然' biểu thị sự khẳng định chắc chắn.",
+        },
+        {
+          speaker: "田芳",
+          words: ["听", "过", "什么", "？"],
+          pinyin: "Tīng guo shénme?",
+          translation: "Đã từng nghe cái gì rồi?",
+          grammar: "Câu hỏi rút gọn trải nghiệm: V + 过 + 什么?",
+        },
+        {
+          speaker: "爱德华",
+          words: [
+            "在",
+            "加拿大",
+            "时",
+            "，",
+            "我",
+            "亲耳",
+            "听",
+            "过",
+            "一位",
+            "中国",
+            "钢琴家",
+            "演奏",
+            "的",
+            "《",
+            "黄河",
+            "》",
+            "。",
+          ],
+          pinyin:
+            "Zài Jiānádà shí, wǒ qīn'ěr tīng guo yí wèi Zhōngguó gāngqínjiā yǎnzòu de 《Huáng Hé》.",
+          translation:
+            "Hồi ở Canada, tôi đã tận tai nghe một nghệ sĩ piano Trung Quốc biểu diễn bản 'Hoàng Hà'.",
+          grammar:
+            "Phó từ '亲耳' đứng trước động từ để chỉ hành động tự thân trải nghiệm bằng tai.",
+        },
+        {
+          speaker: "田芳",
+          words: ["你", "觉得", "怎么样", "？"],
+          pinyin: "Nǐ juéde zěnmeyàng?",
+          translation: "Bạn cảm thấy thế nào?",
+          grammar: "'怎么样' dùng để hỏi ý kiến, đánh giá của ai đó.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["好", "极了", "，", "真", "想", "再", "听", "一遍", "。"],
+          pinyin: "Hǎo jí le, zhēn xiǎng zài tīng yí biàn.",
+          translation: "Hay cực kỳ, rất muốn nghe lại một lần nữa.",
+          grammar:
+            "Bổ ngữ chỉ mức độ 'Adj + 极了' (cực kỳ); '再 + V + 一遍' (làm lại hành động từ đầu đến cuối).",
+        },
+        {
+          speaker: "田芳",
+          words: [
+            "听",
+            "过",
+            "小提琴",
+            "协奏曲",
+            "《",
+            "梁祝",
+            "》",
+            "吗",
+            "？",
+          ],
+          pinyin: "Tīng guo xiǎotíqín xiézòuqǔ 《Liáng Zhù》 ma?",
+          translation: "Đã từng nghe bản hòa tấu violin 'Lương Chúc' chưa?",
+          grammar:
+            "Danh từ riêng nằm trong dấu ngoặc kép dạng sách/tác phẩm 《》.",
+        },
+        {
+          speaker: "爱德华",
+          words: [
+            "听说",
+            "过",
+            "，",
+            "但是",
+            "没",
+            "听",
+            "过",
+            "。",
+            "好听",
+            "吗",
+            "？",
+          ],
+          pinyin: "Tīngshuō guo, dànshì méi tīng guo. Hǎotīng ma?",
+          translation: "Từng nghe nói qua, nhưng chưa từng nghe. Có hay không?",
+          grammar:
+            "Phân biệt '听说过' (nghe người khác nói qua) và '没听过' (chưa từng nghe trực tiếp).",
+        },
+        {
+          speaker: "田芳",
+          words: ["你", "听", "了", "就", "知道", "了", "。"],
+          pinyin: "Nǐ tīng le jiù zhīdào le.",
+          translation: "Bạn nghe rồi là sẽ biết ngay thôi.",
+          grammar:
+            "Cấu trúc 'V1 + 了 + 就 + V2': Hành động 2 xảy ra ngay liền sau hành động 1.",
+        },
+        {
+          speaker: "爱德华",
+          words: [
+            "我",
+            "很",
+            "想",
+            "听听",
+            "，",
+            "你",
+            "这儿",
+            "有",
+            "光盘",
+            "吗",
+            "？",
+          ],
+          pinyin: "Wǒ hěn xiǎng tīngting, nǐ zhèr yǒu guāngpán ma?",
+          translation: "Tôi rất muốn nghe thử, ở chỗ bạn có đĩa CD không?",
+          grammar:
+            "Động từ lặp lại '听听' diễn tả hành động thử nghiệm, nhẹ nhàng.",
+        },
+        {
+          speaker: "田芳",
+          words: ["有", "。"],
+          pinyin: "Yǒu.",
+          translation: "Có chứ.",
+          grammar: "Câu trả lời ngắn khẳng định sự tồn tại.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["借", "给", "我", "听听", "吧", "。"],
+          pinyin: "Jiè gěi wǒ tīngting ba.",
+          translation: "Cho tôi mượn nghe thử đi.",
+          grammar: "Cấu trúc '借给 + ai + V': Cho ai mượn làm gì.",
+        },
+        {
+          speaker: "田芳",
+          words: [
+            "你",
+            "拿去",
+            "吧",
+            "。",
+            "听",
+            "完",
+            "就",
+            "还",
+            "给",
+            "我",
+            "。",
+          ],
+          pinyin: "Nǐ ná qù ba. Tīng wán jiù huán gěi wǒ.",
+          translation: "Bạn cầm đi đi. Nghe xong thì trả lại cho tôi nhé.",
+          grammar:
+            "Bổ ngữ kết quả '听完' (nghe xong); Động từ xu hướng '拿去' (cầm đi xa người nói).",
+        },
+        {
+          speaker: "爱德华",
+          words: ["一定", "。", "好借好还", "，", "再借不难", "嘛", "。"],
+          pinyin: "Yídìng. Hǎo jiè hǎo huán, zài jiè bù nán ma.",
+          translation:
+            "Nhất định rồi. Có mượn có trả, lần sau mượn tiếp mới không khó mà.",
+          grammar:
+            "Thành ngữ/tục ngữ dân gian: '好借好还，再借不难' (Có mượn có trả, mượn nữa không khó).",
+        },
+      ];
+
+      function renderDialogueGroup(dataList, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        dataList.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "dialogue-card";
+
+          let wordsHtml = "";
+          item.words.forEach((w, wIdx) => {
+            const wordId = `w_${containerId}_${index}_${wIdx}`;
+            wordsHtml += `
+              <div class="word-box" id="box_${wordId}">
+                <span class="word-text" onclick="showWordPop(event, '${w}')">${w}</span>
+                <label class="note-checkbox-label" onclick="event.stopPropagation()">
+                  <input type="checkbox" onchange="toggleHighlight('box_${wordId}', this.checked)">
+                </label>
+              </div>
+            `;
+          });
+
+          card.innerHTML = `
+            <div class="dialogue-header">
+              <div class="sentence-cn">
+                <span class="speaker-tag">${item.speaker}</span>
+                ${wordsHtml}
+              </div>
+              <button class="toggle-btn" id="arrow-${containerId}-${index}" onclick="toggleDetails('${containerId}-${index}')">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+            <div class="dialogue-details" id="details-${containerId}-${index}">
+              <div class="trans-pinyin">/${item.pinyin}/</div>
+              <div class="trans-vi">${item.translation}</div>
+              <div class="grammar-notes">
+                <b>Ghi chú ngữ pháp:</b> ${item.grammar}
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function toggleHighlight(boxId, isChecked) {
+        const box = document.getElementById(boxId);
+        if (box) {
+          if (isChecked) {
+            box.classList.add("highlighted");
+          } else {
+            box.classList.remove("highlighted");
+          }
+        }
+      }
+
+      function toggleDetails(uniqueId) {
+        const details = document.getElementById(`details-${uniqueId}`);
+        const arrow = document.getElementById(`arrow-${uniqueId}`);
+        details.classList.toggle("open");
+        arrow.classList.toggle("active");
+      }
+
+      function showWordPop(event, word) {
+        event.stopPropagation();
+        const popover = document.getElementById("wordPopover");
+        const data = dictData[word];
+
+        if (!data) return;
+
+        document.getElementById("popPinyin").innerText = `${word} [${data.py}]`;
+        document.getElementById("popPos").innerText = `Từ loại: ${data.pos}`;
+        document.getElementById("popMeaning").innerText = `Nghĩa: ${data.vi}`;
+
+        popover.style.display = "block";
+        popover.style.left = event.clientX + 10 + "px";
+        popover.style.top = event.clientY + 10 + "px";
+
+        setTimeout(() => {
+          popover.style.display = "none";
+        }, 2500);
+      }
+
+      document.addEventListener("click", () => {
+        document.getElementById("wordPopover").style.display = "none";
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        renderDialogueGroup(part3Data, "dialoguePart3");
+      });
+    </script>
+  </body>
+</html>

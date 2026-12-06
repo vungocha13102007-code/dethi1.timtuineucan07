@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài Nghe Tiếng Trung - Trang 6</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ==========================================================
+         BẢNG MÀU THEME HÌNH 5 PALETTE
+         ========================================================== */
+      :root {
+        --tea-leaves: #4e5138;
+        --sage: #80926f;
+        --elise: #d4d3b3;
+        --parchment: #dfdac2;
+        --brie: #e5dcb1;
+
+        --text-dark: #2c3021;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.96);
+        --shadow: 0 8px 25px rgba(78, 81, 56, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--parchment);
+        color: var(--text-dark);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUẨN MẪU === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* === HEADER === */
+      .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .page-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      .page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* === CARD PHẦN BÀI NGHE === */
+      details.part-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--sage);
+        margin-bottom: 25px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      summary.part-header {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+        padding: 18px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        list-style: none;
+        font-size: 1.2rem;
+        font-weight: 800;
+        user-select: none;
+      }
+
+      summary.part-header::-webkit-details-marker {
+        display: none;
+      }
+
+      summary.part-header::after {
+        content: "\f078";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        transition: transform 0.3s ease;
+      }
+
+      details[open] summary.part-header::after {
+        transform: rotate(180deg);
+      }
+
+      .audio-player-box {
+        background-color: var(--brie);
+        padding: 12px 20px;
+        border-bottom: 2px solid var(--elise);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .audio-player-box label {
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      audio {
+        height: 36px;
+        outline: none;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .part-body {
+        padding: 24px;
+      }
+
+      .part-instruction {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--tea-leaves);
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px dashed var(--elise);
+      }
+
+      /* EXAMPLE BOX */
+      .example-box {
+        background-color: rgba(229, 220, 177, 0.3);
+        border: 1px solid var(--sage);
+        border-radius: 12px;
+        padding: 15px 20px;
+        margin-bottom: 25px;
+        font-size: 1rem;
+      }
+
+      .example-title {
+        font-weight: 800;
+        color: var(--tea-leaves);
+        margin-bottom: 8px;
+      }
+
+      .cn-text {
+        font-family: "Noto Serif SC", serif;
+      }
+
+      /* QUESTION CARDS */
+      .q-card {
+        background: var(--white);
+        border-radius: 12px;
+        margin-bottom: 15px;
+        border: 1px solid var(--elise);
+        padding: 16px 18px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      }
+
+      .q-text-header {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* OPTION BUTTONS & RADIOS */
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+      }
+
+      .opt-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: var(--parchment);
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--sage);
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.2s;
+        user-select: none;
+      }
+
+      .opt-btn:hover {
+        background-color: var(--brie);
+      }
+
+      .opt-btn input[type="radio"] {
+        accent-color: var(--tea-leaves);
+        transform: scale(1.2);
+      }
+
+      /* INPUT NHẬP TỰ DO CHO PHẦN ĐÚNG/SAI */
+      .tf-select {
+        padding: 6px 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        border: 2px solid var(--sage);
+        border-radius: 8px;
+        background-color: var(--brie);
+        outline: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item active">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-graduation-cap"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>一、听力 (LUYỆN NGHE)</h1>
+        <p>Luyện nghe hiểu tiếng Trung HSK3 - Bài 5</p>
+      </header>
+
+      <!-- PHẦN 1 (05-1.mp3) -->
+      <details class="part-card" open>
+        <summary class="part-header">
+          <span><i class="fa-solid fa-headphones"></i> 第一部分 (Phần 1)</span>
+        </summary>
+        <div class="audio-player-box">
+          <label><i class="fa-solid fa-music"></i> File Nghe 05-1:</label>
+          <audio controls src="05-1.mp3"></audio>
+        </div>
+        <div class="part-body">
+          <div class="part-instruction">
+            第 1-5 题：判断对错。(Phán đoán Đúng / Sai)
+          </div>
+
+          <!-- Ví dụ -->
+          <div class="example-box">
+            <div class="example-title">例如 (Ví dụ):</div>
+            <p class="cn-text">
+              我想去办个信用卡，今天下午你有时间吗？陪我去趟银行？
+            </p>
+            <p class="cn-text">★ 他打算下午去银行。 <strong>( √ )</strong></p>
+            <br />
+            <p class="cn-text">
+              现在我看很少电视，其中一个原因是，广告太多了，不管什么时候，也不管什么节目，只要你打开电视，总能看到那么多的广告，浪费我的时间。
+            </p>
+            <p class="cn-text">★ 他喜欢看电视广告。 <strong>( × )</strong></p>
+          </div>
+
+          <!-- Câu 1 -->
+          <div class="q-card">
+            <div class="q-text-header">
+              <span class="cn-text">1. ★ 他们正在请客。</span>
+              <select class="tf-select">
+                <option value="">-- Chọn --</option>
+                <option value="√">√ (Đúng)</option>
+                <option value="×">× (Sai)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Câu 2 -->
+          <div class="q-card">
+            <div class="q-text-header">
+              <span class="cn-text">2. ★ 他对那条裙子很满意。</span>
+              <select class="tf-select">
+                <option value="">-- Chọn --</option>
+                <option value="√">√ (Đúng)</option>
+                <option value="×">× (Sai)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Câu 3 -->
+          <div class="q-card">
+            <div class="q-text-header">
+              <span class="cn-text">3. ★ 小王说明天会还钱。</span>
+              <select class="tf-select">
+                <option value="">-- Chọn --</option>
+                <option value="√">√ (Đúng)</option>
+                <option value="×">× (Sai)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Câu 4 -->
+          <div class="q-card">
+            <div class="q-text-header">
+              <span class="cn-text">4. ★ 网上购物比较麻烦。</span>
+              <select class="tf-select">
+                <option value="">-- Chọn --</option>
+                <option value="√">√ (Đúng)</option>
+                <option value="×">× (Sai)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Câu 5 -->
+          <div class="q-card">
+            <div class="q-text-header">
+              <span class="cn-text">5. ★ 那家店为顾客送家具。</span>
+              <select class="tf-select">
+                <option value="">-- Chọn --</option>
+                <option value="√">√ (Đúng)</option>
+                <option value="×">× (Sai)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PHẦN 2 (05-2.mp3) -->
+      <details class="part-card">
+        <summary class="part-header">
+          <span><i class="fa-solid fa-headphones"></i> 第二部分 (Phần 2)</span>
+        </summary>
+        <div class="audio-player-box">
+          <label><i class="fa-solid fa-music"></i> File Nghe 05-2:</label>
+          <audio controls src="05-2.mp3"></audio>
+        </div>
+        <div class="part-body">
+          <div class="part-instruction">
+            第 6-12 题：请选出正确答案。(Chọn đáp án đúng)
+          </div>
+
+          <!-- Ví dụ Phần 2 -->
+          <div class="example-box">
+            <div class="example-title">例如 (Ví dụ):</div>
+            <p class="cn-text">女：该加油了，去机场的路上有加油站吗？</p>
+            <p class="cn-text">男：有，你放心吧。</p>
+            <p class="cn-text">问：男的主要是什么意思？</p>
+            <p class="cn-text">
+              A. 去机场 &nbsp;&nbsp; B. 快到了 &nbsp;&nbsp; C. 油是满的
+              &nbsp;&nbsp; <strong>D. 有加油站 √</strong>
+            </p>
+          </div>
+
+          <!-- Câu 6 -->
+          <div class="q-card">
+            <div class="q-text-header">6.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q6" /> A. 沙发</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q6" /> B. 椅子</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q6" /> C. 冰箱</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q6" /> D. 桌子</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 7 -->
+          <div class="q-card">
+            <div class="q-text-header">7.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q7" /> A. 很好看</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q7" /> B. 很贵</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q7" /> C. 不适合她</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q7" /> D. 不流行</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 8 -->
+          <div class="q-card">
+            <div class="q-text-header">8.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q8" /> A. 20块</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q8" /> B. 30块</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q8" /> C. 40块</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q8" /> D. 60块</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 9 -->
+          <div class="q-card">
+            <div class="q-text-header">9.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q9" /> A. 比较贵</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q9" /> B. 质量差</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q9" /> C. 颜色不好</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q9" /> D. 样子难看</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 10 -->
+          <div class="q-card">
+            <div class="q-text-header">10.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q10" /> A. 17号</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q10" /> B. 第二天</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q10" /> C. 下周五</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q10" /> D. 生日那天</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 11 -->
+          <div class="q-card">
+            <div class="q-text-header">11.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q11" /> A. 搬不动</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q11" /> B. 很满意</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q11" /> C. 先别着急买</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q11" /> D. 带的钱不够</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 12 -->
+          <div class="q-card">
+            <div class="q-text-header">12.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q12" /> A. 他们在客厅</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q12" /> B. 女的在借钱</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q12" /> C. 男的没带钱</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q12" /> D. 男的想刷卡</label
+              >
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PHẦN 3 (05-3.mp3) -->
+      <details class="part-card">
+        <summary class="part-header">
+          <span><i class="fa-solid fa-headphones"></i> 第三部分 (Phần 3)</span>
+        </summary>
+        <div class="audio-player-box">
+          <label><i class="fa-solid fa-music"></i> File Nghe 05-3:</label>
+          <audio controls src="05-3.mp3"></audio>
+        </div>
+        <div class="part-body">
+          <div class="part-instruction">
+            第 13-22 题：请选出正确答案。(Chọn đáp án đúng)
+          </div>
+
+          <!-- Ví dụ Phần 3 -->
+          <div class="example-box">
+            <div class="example-title">例如 (Ví dụ):</div>
+            <p class="cn-text">
+              男：把这个材料复印5份，一会儿拿到会议室发给大家。
+            </p>
+            <p class="cn-text">女：好的。会议是下午三点吗？</p>
+            <p class="cn-text">男：改了。三点半，推迟了半个小时。</p>
+            <p class="cn-text">女：好，602会议室没变吧？</p>
+            <p class="cn-text">男：对，没变。</p>
+            <p class="cn-text">问：会议几点开始？</p>
+            <p class="cn-text">
+              A. 两点 &nbsp;&nbsp; B. 3点 &nbsp;&nbsp;
+              <strong>C. 15:30 √</strong> &nbsp;&nbsp; D. 18:00
+            </p>
+          </div>
+
+          <!-- Câu 13 -->
+          <div class="q-card">
+            <div class="q-text-header">13.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q13" /> A. 家里</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q13" /> B. 商场</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q13" /> C. 超市</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q13" /> D. 银行</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 14 -->
+          <div class="q-card">
+            <div class="q-text-header">14.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q14" /> A. 星期天</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q14" /> B. 明天</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q14" /> C. 今天</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q14" /> D. 月底</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 15 -->
+          <div class="q-card">
+            <div class="q-text-header">15.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q15" /> A. 蓝色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q15" /> B. 白色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q15" /> C. 绿色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q15" /> D. 红色</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 16 -->
+          <div class="q-card">
+            <div class="q-text-header">16.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q16" /> A. 价格高</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q16" /> B. 质量差</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q16" /> C. 不干净</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q16" /> D. 不适合他</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 17 -->
+          <div class="q-card">
+            <div class="q-text-header">17.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q17" /> A. 冰箱</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q17" /> B. 空调</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q17" /> C. 家具</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q17" /> D. 洗衣机</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 18 -->
+          <div class="q-card">
+            <div class="q-text-header">18.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q18" /> A. 啤酒</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q18" /> B. 饮料</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q18" /> C. 牛奶</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q18" /> D. 水</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 19 -->
+          <div class="q-card">
+            <div class="q-text-header">19.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q19" /> A. 很旧</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q19" /> B. 正在打折</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q19" /> C. 有几种颜色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q19" /> D. 质量不好</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 20 -->
+          <div class="q-card">
+            <div class="q-text-header">20.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q20" /> A. 只有黑色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q20" /> B. 蓝色和白色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q20" /> C. 黑色和白色</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q20" /> D. 蓝色和黑色</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 21 -->
+          <div class="q-card">
+            <div class="q-text-header">21.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q21" /> A. 裤子</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q21" /> B. 袜子</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q21" /> C. 衬衫</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q21" /> D. 帽子</label
+              >
+            </div>
+          </div>
+
+          <!-- Câu 22 -->
+          <div class="q-card">
+            <div class="q-text-header">22.</div>
+            <div class="options-grid">
+              <label class="opt-btn"
+                ><input type="radio" name="q22" /> A. 停电了</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q22" /> B. 卡里钱不够</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q22" /> C. 没带银行卡</label
+              >
+              <label class="opt-btn"
+                ><input type="radio" name="q22" /> D. 刷卡机坏了</label
+              >
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang 4 - Bài Khóa 3 (课文三)</title>
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* === BẢNG MÀU PALETTE THEME === */
+      :root {
+        --brie: #e5dc11;
+        --parchment: #dfdac2;
+        --elise: #d4d3b3;
+        --sage: #80926f;
+        --tea-leaves: #4e5138;
+        --bg-main: #f5f4ee;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --shadow: 0 4px 15px rgba(78, 81, 56, 0.12);
+        --highlight-bg: #f2f1e6;
+        --highlight-border: var(--sage);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--tea-leaves);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUYỂN TRANG === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        border-bottom: 3px solid var(--sage);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        color: var(--parchment);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: var(--white);
+        box-shadow: 0 0 10px rgba(128, 146, 111, 0.5);
+        font-weight: 700;
+      }
+
+      /* === HEADER === */
+      header.page-header {
+        text-align: center;
+        padding: 15px 0 20px;
+      }
+
+      header.page-header h1 {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      header.page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      /* === SECTION CONTAINER === */
+      .section-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--elise);
+      }
+
+      .section-title {
+        font-size: 1.35rem;
+        color: var(--tea-leaves);
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* === BÀI KHÓA === */
+      .dialogue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dialogue-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        border-left: 5px solid var(--sage);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+      }
+
+      .dialogue-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background-color: var(--white);
+      }
+
+      .sentence-cn {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .speaker-tag {
+        background-color: var(--elise);
+        color: var(--tea-leaves);
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        margin-right: 8px;
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* === CÁC CHỮ VÀ Ô TÍCH LƯU Ý === */
+      .word-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4px 6px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background-color: transparent;
+        transition: all 0.25s ease;
+      }
+
+      .word-box:hover {
+        background-color: var(--parchment);
+      }
+
+      .word-box.highlighted {
+        background-color: var(--highlight-bg);
+        border-color: var(--highlight-border);
+        box-shadow: 0 2px 6px rgba(128, 146, 111, 0.25);
+      }
+
+      .word-box.highlighted .word-text {
+        font-weight: 900;
+        color: var(--tea-leaves);
+      }
+
+      .word-text {
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .note-checkbox-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+
+      .note-checkbox-label input[type="checkbox"] {
+        accent-color: var(--sage);
+        cursor: pointer;
+        width: 12px;
+        height: 12px;
+      }
+
+      .toggle-btn {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .toggle-btn.active {
+        transform: rotate(180deg);
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      /* Chi tiết dịch & ngữ pháp */
+      .dialogue-details {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease-out,
+          padding 0.3s ease;
+        background-color: rgba(223, 218, 194, 0.3);
+        border-top: 1px dashed var(--sage);
+        padding: 0 20px;
+      }
+
+      .dialogue-details.open {
+        max-height: 500px;
+        padding: 16px 20px;
+      }
+
+      .trans-pinyin {
+        font-size: 1.05rem;
+        color: var(--sage);
+        font-style: italic;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .trans-vi {
+        font-size: 1.05rem;
+        color: var(--tea-leaves);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .grammar-notes {
+        background-color: var(--white);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        border: 1px solid var(--elise);
+      }
+
+      /* === POPOVER TRA TỪ === */
+      .word-popover {
+        position: fixed;
+        display: none;
+        background: var(--tea-leaves);
+        color: var(--white);
+        padding: 12px 16px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        z-index: 10000;
+        pointer-events: none;
+        border: 1px solid var(--sage);
+      }
+
+      .pop-pinyin {
+        color: var(--parchment);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CỐ ĐỊNH CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item active">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>BÀI KHÓA 3 (课文三)</h1>
+        <p>
+          第5课：只买对的，不买贵的 - Bài 5: Chỉ mua cái đúng, không mua cái đắt
+        </p>
+      </header>
+
+      <!-- BÀI 1: 王静在家具店买沙发 -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-couch"></i> 1. 王静在家具店买沙发 (Vương Tĩnh
+          mua ghế sofa ở cửa hàng đồ nội thất)
+        </h2>
+        <div class="dialogue-list" id="dialoguePart1"></div>
+      </section>
+
+      <!-- BÀI 2: 王静和李进在商场买东西 -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-cart-shopping"></i> 2. 王静和李进在商场买东西
+          (Vương Tĩnh và Lý Tiến mua đồ ở trung tâm thương mại)
+        </h2>
+        <div class="dialogue-list" id="dialoguePart2"></div>
+      </section>
+
+      <!-- BÀI 3: 李进和王静在超市买礼物 -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-gift"></i> 3. 李进和王静在超市买礼物 (Lý Tiến và
+          Vương Tĩnh mua quà ở siêu thị)
+        </h2>
+        <div class="dialogue-list" id="dialoguePart3"></div>
+      </section>
+
+      <!-- BÀI 4: ĐOẠN VĂN MUA SẮM QUẦN ÁO -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-shirt"></i> 4. 买衣服的开销与标准 (Tiêu chuẩn và
+          chi tiêu khi mua quần áo)
+        </h2>
+        <div class="dialogue-list" id="dialoguePart4"></div>
+      </section>
+
+      <!-- BÀI 5: ĐOẠN VĂN MUA SẮM QUA MẠNG -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-globe"></i> 5. 网上购物的优点 (Ưu điểm của việc
+          mua sắm qua mạng)
+        </h2>
+        <div class="dialogue-list" id="dialoguePart5"></div>
+      </section>
+    </div>
+
+    <!-- POPOVER TRA TỪ -->
+    <div id="wordPopover" class="word-popover">
+      <div id="popPinyin" class="pop-pinyin"></div>
+      <div id="popPos"></div>
+      <div id="popMeaning"></div>
+    </div>
+
+    <script>
+      // Từ điển tra từ nhanh HSK 4 Bài 5
+      const dictData = {
+        家具: { py: "jiājù", pos: "Danh từ", vi: "Đồ nội thất, gia cụ" },
+        沙发: { py: "shāfā", pos: "Danh từ", vi: "Ghế sofa" },
+        打折: { py: "dǎ zhé", pos: "Động từ", vi: "Giảm giá, chiết khấu" },
+        质量: { py: "zhìliàng", pos: "Danh từ", vi: "Chất lượng" },
+        保证: {
+          py: "bǎozhèng",
+          pos: "Động từ/Danh từ",
+          vi: "Bảo đảm, cam kết",
+        },
+        流行: { py: "liúxíng", pos: "Tính từ", vi: "Thịnh hành, phổ biến" },
+        顺便: { py: "shùnbiàn", pos: "Phó từ", vi: "Nhân tiện, tiện thể" },
+        台: {
+          py: "tái",
+          pos: "Lượng từ",
+          vi: "Cái, chiếc (máy móc, thiết bị)",
+        },
+        再说: { py: "zàishuō", pos: "Liên từ", vi: "Hơn nữa, vả lại" },
+        光: { py: "guāng", pos: "Phó từ", vi: "Chỉ, mỗi" },
+        实在: { py: "shízài", pos: "Phó từ/Tính từ", vi: "Thực sự, quả thực" },
+        制冷: { py: "zhìlěng", pos: "Động từ", vi: "Làm lạnh" },
+        效果: { py: "xiàoguǒ", pos: "Danh từ", vi: "Hiệu quả, kết quả" },
+        现金: { py: "xiànjīn", pos: "Danh từ", vi: "Tiền mặt" },
+        邀请: { py: "yāoqǐng", pos: "Động từ", vi: "Mời, lời mời" },
+        葡萄: { py: "pútao", pos: "Danh từ", vi: "Quả nho" },
+        葡萄酒: { py: "pútaojiǔ", pos: "Danh từ", vi: "Rượu nho, rượu vang" },
+        艺术: { py: "yìshù", pos: "Danh từ", vi: "Nghệ thuật" },
+        广告: { py: "guǎnggào", pos: "Danh từ", vi: "Quảng cáo" },
+        优点: { py: "yōudiǎn", pos: "Danh từ", vi: "Ưu điểm, điểm mạnh" },
+        缺点: { py: "quēdiǎn", pos: "Danh từ", vi: "Khuyết điểm, nhược điểm" },
+        实际: { py: "shíjì", pos: "Danh từ/Tính từ", vi: "Thực tế" },
+        考虑: { py: "kǎolǜ", pos: "Động từ", vi: "Cân nhắc, suy xét" },
+        标准: { py: "biāozhǔn", pos: "Danh từ/Tính từ", vi: "Tiêu chuẩn" },
+        样子: { py: "yàngzi", pos: "Danh từ", vi: "Kiểu dáng, dáng vẻ" },
+        年龄: { py: "niánlíng", pos: "Danh từ", vi: "Tuổi tác, độ tuổi" },
+        浪费: { py: "làngfèi", pos: "Động từ/Tính từ", vi: "Lãng phí" },
+        购物: { py: "gòuwù", pos: "Động từ", vi: "Mua sắm" },
+        尤其: { py: "yóuqí", pos: "Phó từ", vi: "Đặc biệt là" },
+        受到: { py: "shòudào", pos: "Động từ", vi: "Nhận được, chịu" },
+        任何: { py: "rènhé", pos: "Đại từ", vi: "Bất kỳ" },
+        寄: { py: "jì", pos: "Động từ", vi: "Gửi (thư, hàng)" },
+      };
+
+      // Dữ liệu Bài 1
+      const part1Data = [
+        {
+          speaker: "售货员",
+          words: [
+            "小姐",
+            "，",
+            "您好",
+            "！",
+            "您",
+            "想",
+            "买",
+            "什么",
+            "家具",
+            "？",
+            "需要",
+            "我",
+            "为",
+            "您",
+            "介绍",
+            "一下",
+            "吗",
+            "？",
+          ],
+          pinyin:
+            "Xiǎojiě, nínhǎo! Nín xiǎng mǎi shénme jiājù? Xūyào wǒ wèi nín jièshào yíxià ma?",
+          translation:
+            "Chào cô! Cô muốn mua đồ nội thất gì ạ? Có cần tôi giới thiệu cho cô một chút không?",
+          grammar:
+            "Giới từ '为' biểu thị đối tượng phục vụ: 为您介绍 (giới thiệu cho cô).",
+        },
+        {
+          speaker: "王静",
+          words: ["谢谢", "，", "我", "想", "买", "沙发", "。"],
+          pinyin: "Xièxie, wǒ xiǎng mǎi shāfā.",
+          translation: "Cảm ơn, tôi muốn mua ghế sofa.",
+          grammar: "Năng nguyện động từ '想' biểu thị mong muốn.",
+        },
+        {
+          speaker: "售货员",
+          words: [
+            "您",
+            "看",
+            "这个",
+            "沙发",
+            "怎么样",
+            "？",
+            "现在",
+            "正在",
+            "打折",
+            "，",
+            "比",
+            "平时",
+            "便宜",
+            "了",
+            "一千块",
+            "。",
+          ],
+          pinyin:
+            "Nín kàn zhège shāfā zěnmeyàng? Xiànzài zhèngzài dǎ zhé, bǐ píngshí piányi le yìqiān kuài.",
+          translation:
+            "Cô xem chiếc sofa này thế nào? Hiện tại đang giảm giá, rẻ hơn bình thường hẳn một nghìn nhân dân tệ.",
+          grammar:
+            "Câu so sánh với '比': A + 比 + B + Adj + Cụm số lượng (便宜了一千块).",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "价格",
+            "还",
+            "可以",
+            "，",
+            "就是",
+            "不",
+            "知道",
+            "质量",
+            "有",
+            "没有",
+            "保证",
+            "。",
+          ],
+          pinyin:
+            "Jiàgé hái kěyǐ, jiùshì bù zhīdào zhìliàng yǒu méiyǒu bǎozhèng.",
+          translation:
+            "Giá cả cũng được, chỉ là không biết chất lượng có được bảo đảm không.",
+          grammar:
+            "Liên từ '就是' dùng để chuyển ý nhẹ, đưa ra điều kiện hoặc thắc mắc nhỏ.",
+        },
+        {
+          speaker: "售货员",
+          words: [
+            "您",
+            "放心",
+            "，",
+            "质量",
+            "肯定",
+            "不",
+            "“打折”",
+            "，",
+            "这种",
+            "沙发",
+            "是",
+            "今年",
+            "最",
+            "流行",
+            "的",
+            "。",
+            "有",
+            "很多",
+            "种",
+            "颜色",
+            "可以",
+            "选择",
+            "，",
+            "您",
+            "可以",
+            "看",
+            "一下",
+            "。",
+          ],
+          pinyin:
+            "Nín fàngxīn, zhìliàng kěndìng bù “dǎ zhé”, zhè zhǒng shāfā shì jīnnián zuì liúxíng de. Yǒu hěn duō zhǒng yánsè kěyǐ xuǎnzé, nín kěyǐ kàn yíxià.",
+          translation:
+            "Cô yên tâm, chất lượng chắc chắn không 'giảm giá' đâu, loại sofa này là kiểu thịnh hành nhất năm nay. Có rất nhiều màu sắc có thể lựa chọn, cô có thể xem thử.",
+          grammar: "'最' + Tính từ (最流行 - thịnh hành nhất).",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "这个",
+            "蓝色",
+            "的",
+            "看上去",
+            "不错",
+            "，",
+            "就要",
+            "这个",
+            "吧",
+            "。",
+          ],
+          pinyin: "Zhège lánsè de kàn shàngqù búcuò, jiù yào zhège ba.",
+          translation:
+            "Cái màu xanh lam này nhìn qua thấy khá ổn, quyết định lấy cái này vậy.",
+          grammar: "Bổ ngữ xu hướng '看上去' (nhìn qua, trông có vẻ).",
+        },
+      ];
+
+      // Dữ liệu Bài 2
+      const part2Data = [
+        {
+          speaker: "王静",
+          words: [
+            "咱家",
+            "的",
+            "冰箱",
+            "太",
+            "旧",
+            "了",
+            "，",
+            "商场",
+            "正好",
+            "打折",
+            "，",
+            "我们",
+            "顺便",
+            "也",
+            "买",
+            "一台",
+            "吧",
+            "。",
+          ],
+          pinyin:
+            "Zán jiā de bīngxiāng tài jiù le, shāngchǎng zhènghǎo dǎ zhé, wǒmen shùnbiàn yě mǎi yì tái ba.",
+          translation:
+            "Tủ lạnh nhà mình cũ quá rồi, trung tâm thương mại đúng lúc đang giảm giá, chúng ta nhân tiện mua một chiếc nhé.",
+          grammar: "Phó từ '顺便' biểu thị tranh thủ nhân tiện làm việc gì.",
+        },
+        {
+          speaker: "李进",
+          words: [
+            "今天",
+            "买",
+            "的",
+            "东西",
+            "太",
+            "多",
+            "了",
+            "。",
+            "再说",
+            "，",
+            "这个月",
+            "家里",
+            "已经",
+            "花",
+            "了",
+            "五千",
+            "多",
+            "了",
+            "。",
+          ],
+          pinyin:
+            "Jīntiān mǎi de dōngxi tài duō le. Zàishuō, zhège yuè jiālǐ yǐjīng huā le wǔqiān duō le.",
+          translation:
+            "Hôm nay mua nhiều đồ quá rồi. Hơn nữa, tháng này nhà mình đã tiêu hết hơn năm nghìn rồi.",
+          grammar:
+            "Liên từ '再说' dùng bổ sung thêm lý do cho nhận định trước.",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "这么",
+            "多",
+            "？",
+            "你",
+            "不会",
+            "是",
+            "记错",
+            "了",
+            "吧",
+            "？",
+          ],
+          pinyin: "Zhème duō? Nǐ búhuì shì jì cuò le ba?",
+          translation: "Nhiều thế cơ á? Không lẽ anh nhớ nhầm rồi à?",
+          grammar: "Cấu trúc phỏng đoán phàn nàn '不会是...吧'.",
+        },
+        {
+          speaker: "李进",
+          words: [
+            "没错",
+            "。",
+            "上个星期",
+            "光",
+            "买",
+            "沙发",
+            "就",
+            "花",
+            "了",
+            "两千",
+            "多",
+            "。",
+          ],
+          pinyin:
+            "Méicuò. Shàng gè xīngqī guāng mǎi shāfā jiù huā le liǎngqiān duō.",
+          translation:
+            "Không sai đâu. Tuần trước mỗi tiền mua sofa đã tốn hơn hai nghìn rồi.",
+          grammar: "Phó từ '光' nghĩa là 'chỉ, mỗi' (光买沙发).",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "但是",
+            "咱家",
+            "的",
+            "冰箱",
+            "实在",
+            "太",
+            "旧",
+            "了",
+            "，",
+            "制冷",
+            "效果",
+            "也",
+            "不太",
+            "好",
+            "了",
+            "，",
+            "还是",
+            "买",
+            "个",
+            "新",
+            "的",
+            "吧",
+            "。",
+          ],
+          pinyin:
+            "Dànshì zán jiā de bīngxiāng shízài tài jiù le, zhìlěng xiàoguǒ yě bú tài hǎo le, háishì mǎi gè xīn de ba.",
+          translation:
+            "Nhưng tủ lạnh nhà mình thực sự cũ quá rồi, hiệu quả làm lạnh cũng không tốt lắm nữa, hay là vẫn mua cái mới đi.",
+          grammar:
+            "Phó từ '实在' nhấn mạnh tính chân thực của sự việc; '还是...吧' đưa ra lựa chọn tốt hơn.",
+        },
+        {
+          speaker: "李进",
+          words: [
+            "那",
+            "好",
+            "吧",
+            "，",
+            "我",
+            "带",
+            "的",
+            "现金",
+            "不够",
+            "，",
+            "用",
+            "你",
+            "的",
+            "信用卡",
+            "吧",
+            "。",
+          ],
+          pinyin:
+            "Nà hǎo ba, wǒ dài de xiànjīn bú gòu, yòng nǐ de xìnyòngkǎ ba.",
+          translation:
+            "Thế thì được rồi, tiền mặt anh mang theo không đủ, dùng thẻ tín dụng của em nhé.",
+          grammar:
+            "Cụm danh từ làm định ngữ: '我带的现金' (tiền mặt anh mang).",
+        },
+      ];
+
+      // Dữ liệu Bài 3
+      const part3Data = [
+        {
+          speaker: "李进",
+          words: [
+            "李老师",
+            "邀请",
+            "咱们",
+            "去",
+            "他",
+            "家",
+            "做客",
+            "，",
+            "给",
+            "他",
+            "带",
+            "点儿",
+            "什么",
+            "礼物",
+            "好",
+            "呢",
+            "？",
+          ],
+          pinyin:
+            "Lǐ lǎoshī yāoqǐng zánmen qù tā jiā zuòkè, gěi tā dài diǎnr shénme lǐwù hǎo ne?",
+          translation:
+            "Thầy Lý mời chúng mình đến nhà thầy làm khách, mang chút quà gì cho thầy thì tốt nhỉ?",
+          grammar:
+            "Câu kiêm ngữ với động từ '邀请': 李老师 (chủ ngữ) + 邀请 (động từ 1) + 咱们 (tân ngữ 1/chủ ngữ 2) + 去做客 (động từ 2).",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "他",
+            "很",
+            "喜欢",
+            "葡萄酒",
+            "，",
+            "我们",
+            "就",
+            "给",
+            "他",
+            "买",
+            "两瓶",
+            "葡萄酒",
+            "吧",
+            "。",
+          ],
+          pinyin:
+            "Tā hěn xǐhuan pútaojiǔ, wǒmen jiù gěi tā mǎi liǎng píng pútaojiǔ ba.",
+          translation:
+            "Thầy rất thích rượu vang, chúng mình mua cho thầy hai chai rượu vang đi.",
+          grammar: "Lượng từ '瓶' dùng cho chất lỏng đóng chai.",
+        },
+        {
+          speaker: "李进",
+          words: [
+            "可是",
+            "这里",
+            "有",
+            "这么",
+            "多",
+            "种",
+            "，",
+            "你",
+            "知道",
+            "哪",
+            "种",
+            "好",
+            "吗",
+            "？",
+          ],
+          pinyin: "Kěshì zhèlǐ yǒu zhème duō zhǒng, nǐ zhīdào nǎ zhǒng hǎo ma?",
+          translation:
+            "Nhưng ở đây có nhiều loại thế này, em có biết loại nào ngon không?",
+          grammar: "Đại từ nghi vấn '哪' + Lượng từ '种'.",
+        },
+        {
+          speaker: "王静",
+          words: [
+            "我",
+            "觉得",
+            "这种",
+            "不错",
+            "，",
+            "你",
+            "看",
+            "它",
+            "酒瓶",
+            "做",
+            "得",
+            "都",
+            "这么",
+            "艺术",
+            "。",
+            "而且",
+            "电视",
+            "上",
+            "经常",
+            "有",
+            "它",
+            "的",
+            "广告",
+            "，",
+            "我",
+            "想",
+            "味道",
+            "应该",
+            "不错",
+            "。",
+          ],
+          pinyin:
+            "Wǒ juéde zhè zhǒng búcuò, nǐ kàn tā jiǔpíng zuò de dōu zhème yìshù. Érqiě diànshì shàng jīngcháng yǒu tā de guǎnggào, wǒ xiǎng wèi dào yīnggāi búcuò.",
+          translation:
+            "Em thấy loại này khá ổn, anh xem vỏ chai làm trông nghệ thuật thế này cơ mà. Hơn nữa trên tivi thường xuyên có quảng cáo của nó, em nghĩ hương vị chắc là không tệ.",
+          grammar:
+            "Bổ ngữ trạng thái: '做得到这么艺术'; Liên từ '而且' dùng bổ sung ý.",
+        },
+        {
+          speaker: "李进",
+          words: [
+            "广告",
+            "只",
+            "会",
+            "介绍",
+            "优点",
+            "，",
+            "却",
+            "不会",
+            "说",
+            "它",
+            "的",
+            "缺点",
+            "。",
+            "实际上",
+            "，",
+            "很多",
+            "东西",
+            "并不",
+            "像",
+            "广告",
+            "上",
+            "说",
+            "的",
+            "那么",
+            "好",
+            "，",
+            "所以",
+            "不能",
+            "完全",
+            "相信",
+            "广告",
+            "。",
+          ],
+          pinyin:
+            "Guǎnggào zhǐ huì jièshào yōudiǎn, què búhuì shuō tā de quēdiǎn. Shíjìshang, hěn duō dōngxi bìng bù xiàng guǎnggào shàng shuō de nàme hǎo, suǒyǐ bùnéng wánquán xiāngxìn guǎnggào.",
+          translation:
+            "Quảng cáo chỉ giới thiệu ưu điểm thôi, chứ không nói khuyết điểm đâu. Thực tế thì rất nhiều thứ không hề tốt như quảng cáo nói, cho nên không thể tin hoàn toàn vào quảng cáo được.",
+          grammar:
+            "Phó từ '并' đặt trước phủ định '不' để nhấn mạnh thực tế trái ngược: 并不像.",
+        },
+        {
+          speaker: "王静",
+          words: ["你", "说", "的", "也", "对", "。"],
+          pinyin: "Nǐ shuō de yě duì.",
+          translation: "Anh nói cũng đúng.",
+        },
+      ];
+
+      // Dữ liệu Bài 4
+      const part4Data = [
+        {
+          speaker: "短文",
+          words: [
+            "买",
+            "衣服",
+            "只",
+            "考虑",
+            "价格",
+            "当然",
+            "不好",
+            "，",
+            "但是",
+            "只",
+            "考虑",
+            "买",
+            "好看",
+            "的",
+            "也",
+            "不一定",
+            "对",
+            "。",
+          ],
+          pinyin:
+            "Mǎi yīfu zhǐ kǎolǜ jiàgé dāngrán bù hǎo, dànshì zhǐ kǎolǜ mǎi hǎokàn de yě bù yídìng duì.",
+          translation:
+            "Mua quần áo mà chỉ cân nhắc giá cả thì đương nhiên là không tốt, nhưng chỉ nghĩ đến việc mua đồ đẹp thì cũng chưa chắc đã đúng.",
+          grammar: "'不一定' có nghĩa là không nhất thiết / chưa chắc.",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "我",
+            "买",
+            "衣服",
+            "的",
+            "标准",
+            "是",
+            "“只买对的，不买贵的”",
+            "。",
+          ],
+          pinyin:
+            "Wǒ mǎi yīfu de biāozhǔn shì “zhǐ mǎi duì de, bù mǎi guì de”.",
+          translation:
+            "Tiêu chuẩn mua quần áo của tôi là 'Chỉ mua cái phù hợp, không mua cái đắt'.",
+          grammar:
+            "Cụm danh từ hóa với '的': 只买对的 (chỉ mua cái đúng/phù hợp).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "第一",
+            "，",
+            "自己",
+            "穿着",
+            "舒服",
+            "；",
+            "第二",
+            "，",
+            "衣服",
+            "的",
+            "质量",
+            "要",
+            "好",
+            "，",
+            "而且",
+            "又",
+            "不能",
+            "太贵",
+            "。",
+          ],
+          pinyin:
+            "Dì-yī, zìjǐ chuān zhe shūfu; dì-èr, yīfu de zhìliàng yào hǎo, érqiě yòu bùnéng tài guì.",
+          translation:
+            "Thứ nhất, bản thân mặc thấy thoải mái; Thứ hai, chất lượng quần áo phải tốt, hơn nữa lại không được quá đắt.",
+          grammar:
+            "Trợ từ động thái '着' biểu thị trạng thái đang duy trì: 穿着 (đang mặc).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "对",
+            "我",
+            "来说",
+            "，",
+            "衣服",
+            "的",
+            "样子",
+            "流行",
+            "不",
+            "流行",
+            "并",
+            "不是",
+            "很",
+            "重要",
+            "。",
+          ],
+          pinyin:
+            "Duì wǒ lái shuō, yīfu de yàngzi liúxíng bù liúxíng bìng bú shì hěn zhòngyào.",
+          translation:
+            "Đối với tôi mà nói, kiểu dáng quần áo có thịnh hành hay không không phải là điều quá quan trọng.",
+          grammar: "Cấu trúc '对...来说' (Đối với... mà nói).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "很多",
+            "年龄",
+            "大",
+            "的",
+            "人",
+            "喜欢",
+            "在",
+            "打折",
+            "的",
+            "时候",
+            "买",
+            "便宜",
+            "的",
+            "衣服",
+            "，",
+            "但",
+            "对",
+            "那些",
+            "衣服",
+            "是",
+            "不是",
+            "适合",
+            "自己",
+            "却",
+            "考虑",
+            "得",
+            "不多",
+            "。",
+          ],
+          pinyin:
+            "Hěn duō niánlíng dà de rén xǐhuan zài dǎ zhé de shíhou mǎi piányi de yīfu, dàn duì nàxiē yīfu shì bú shì shìhé zìjǐ què kǎolǜ de bù duō.",
+          translation:
+            "Rất nhiều người lớn tuổi thích mua quần áo giá rẻ vào lúc giảm giá, nhưng lại ít cân nhắc xem những quần áo đó có thực sự phù hợp với mình hay không.",
+          grammar: "Bổ ngữ trạng thái: 考虑得不多 (suy xét không nhiều).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "这点",
+            "是",
+            "我",
+            "理解",
+            "不了",
+            "的",
+            "，",
+            "因为",
+            "如果",
+            "不",
+            "适合",
+            "自己",
+            "，",
+            "即使",
+            "花钱",
+            "很少",
+            "，",
+            "也是",
+            "一种",
+            "浪费",
+            "。",
+          ],
+          pinyin:
+            "Zhè diǎn shì wǒ lǐjiě bù liǎo de, yīnwèi rúguǒ bú shìhé zìjǐ, jíshǐ huā qián hěn shǎo, yě shì yì zhǒng làngfèi.",
+          translation:
+            "Điểm này là điều tôi không thể hiểu nổi, bởi vì nếu không phù hợp với bản thân thì cho dù tốn rất ít tiền cũng là một sự lãng phí.",
+          grammar:
+            "Bổ ngữ khả năng phủ định '理解不了'; Cấu trúc nhượng bộ '即使...也...' (cho dù... cũng...).",
+        },
+      ];
+
+      // Dữ liệu Bài 5
+      const part5Data = [
+        {
+          speaker: "短文",
+          words: [
+            "现在",
+            "网上",
+            "购物",
+            "变得",
+            "越来越",
+            "流行",
+            "了",
+            "，",
+            "年轻人",
+            "尤其",
+            "喜欢",
+            "在",
+            "网上",
+            "买",
+            "东西",
+            "。",
+          ],
+          pinyin:
+            "Xiànzài wǎngshang gòuwù biànde yuèláiyuè liúxíng le, niánqīngrén yóuqí xǐhuan zài wǎngshang mǎi dōngxi.",
+          translation:
+            "Bây giờ mua sắm qua mạng trở nên ngày càng phổ biến, giới trẻ đặc biệt thích mua đồ trên mạng.",
+          grammar:
+            "Cấu trúc '越来越' biểu thị sự biến đổi mức độ tăng dần theo thời gian.",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "在",
+            "网上",
+            "几乎",
+            "什么",
+            "都",
+            "可以",
+            "买到",
+            "，",
+            "你",
+            "可以",
+            "上网",
+            "买书",
+            "、",
+            "买衣服",
+            "、",
+            "买包",
+            "，",
+            "还",
+            "可以",
+            "买",
+            "家具",
+            "、",
+            "买",
+            "手机",
+            "。",
+          ],
+          pinyin:
+            "Zài wǎngshang jīhū shénme dōu kěyǐ mǎidào, nǐ kěyǐ shàngwǎng mǎi shū, mǎi yīfu, mǎi bāo, hái kěyǐ mǎi jiājù, mǎi shǒujī.",
+          translation:
+            "Trên mạng hầu như thứ gì cũng có thể mua được, bạn có thể lên mạng mua sách, mua quần áo, mua túi xách, còn có thể mua đồ nội thất, mua điện thoại.",
+          grammar: "Bổ ngữ kết quả '买到' (mua được).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "网上",
+            "购物",
+            "能够",
+            "受到",
+            "人们",
+            "的",
+            "喜爱",
+            "，",
+            "原因",
+            "主要",
+            "有",
+            "两个",
+            "：",
+          ],
+          pinyin:
+            "Wǎngshang gòuwù nénggòu shòudào rénmen de xǐ'ài, yuányīn zhǔyào yǒu liǎng gè:",
+          translation:
+            "Mua sắm qua mạng có thể nhận được sự yêu thích của mọi người, nguyên nhân chủ yếu có hai điều:",
+          grammar:
+            "Cụm cố định '受到...的喜爱' (nhận được sự yêu thích của...).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "首先",
+            "，",
+            "网上",
+            "的",
+            "东西",
+            "很多",
+            "，",
+            "而且",
+            "比",
+            "去",
+            "商店",
+            "买",
+            "便宜",
+            "，",
+            "这是",
+            "吸引",
+            "人们",
+            "购买",
+            "的",
+            "主要",
+            "原因",
+            "。",
+          ],
+          pinyin:
+            "Shǒuxiān, wǎngshang de dōngxi hěn duō, érqiě bǐ qù shāngdiàn mǎi piányi, zhè shì xīyǐn rénmen gòumǎi de zhǔyào yuányīn.",
+          translation:
+            "Đầu tiên, đồ trên mạng rất nhiều, hơn nữa rẻ hơn so với việc đi đến cửa hàng mua, đây là nguyên nhân chính thu hút mọi người mua sắm.",
+          grammar: "Trật tự liệt kê '首先' (đầu tiên).",
+        },
+        {
+          speaker: "短文",
+          words: [
+            "其次",
+            "，",
+            "人们",
+            "可以",
+            "在",
+            "任何",
+            "时间",
+            "上网",
+            "购买",
+            "自己",
+            "喜欢",
+            "的",
+            "东西",
+            "，",
+            "卖家",
+            "可以",
+            "把",
+            "你",
+            "买",
+            "的",
+            "东西",
+            "寄到",
+            "你",
+            "办公室",
+            "或者",
+            "家里",
+            "，",
+            "非常",
+            "方便",
+            "。",
+          ],
+          pinyin:
+            "Qícì, rénmen kěyǐ zài rènhé shíjiān shàngwǎng gòumǎi zìjǐ xǐhuan de dōngxi, màijiā kěyǐ bǎ nǐ mǎi de dōngxi jì dào nǐ bàngōngshì huòzhě jiālǐ, fēicháng fāngbiàn.",
+          translation:
+            "Thứ hai, mọi người có thể lên mạng mua những thứ mình thích vào bất kỳ thời gian nào, người bán có thể gửi hàng bạn mua tới văn phòng hoặc nhà của bạn, cực kỳ tiện lợi.",
+          grammar:
+            "Trật tự liệt kê '其次' (thứ hai); Câu chữ 把: '把 + Tân ngữ + 寄到 + Địa điểm'.",
+        },
+      ];
+
+      function renderDialogueGroup(dataList, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        dataList.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "dialogue-card";
+
+          let wordsHtml = "";
+          item.words.forEach((w, wIdx) => {
+            const wordId = `w_${containerId}_${index}_${wIdx}`;
+            wordsHtml += `
+              <div class="word-box" id="box_${wordId}">
+                <span class="word-text" onclick="showWordPop(event, '${w}')">${w}</span>
+                <label class="note-checkbox-label" onclick="event.stopPropagation()">
+                  <input type="checkbox" onchange="toggleHighlight('box_${wordId}', this.checked)">
+                </label>
+              </div>
+            `;
+          });
+
+          card.innerHTML = `
+            <div class="dialogue-header">
+              <div class="sentence-cn">
+                <span class="speaker-tag">${item.speaker}</span>
+                ${wordsHtml}
+              </div>
+              <button class="toggle-btn" id="arrow-${containerId}-${index}" onclick="toggleDetails('${containerId}-${index}')">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+            <div class="dialogue-details" id="details-${containerId}-${index}">
+              <div class="trans-pinyin">/${item.pinyin}/</div>
+              <div class="trans-vi">${item.translation}</div>
+              <div class="grammar-notes">
+                <b>Ghi chú ngữ pháp:</b> ${item.grammar}
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function toggleHighlight(boxId, isChecked) {
+        const box = document.getElementById(boxId);
+        if (box) {
+          if (isChecked) {
+            box.classList.add("highlighted");
+          } else {
+            box.classList.remove("highlighted");
+          }
+        }
+      }
+
+      function toggleDetails(uniqueId) {
+        const details = document.getElementById(`details-${uniqueId}`);
+        const arrow = document.getElementById(`arrow-${uniqueId}`);
+        details.classList.toggle("open");
+        arrow.classList.toggle("active");
+      }
+
+      function showWordPop(event, word) {
+        event.stopPropagation();
+        const popover = document.getElementById("wordPopover");
+        const data = dictData[word];
+
+        if (!data) return;
+
+        document.getElementById("popPinyin").innerText = `${word} [${data.py}]`;
+        document.getElementById("popPos").innerText = `Từ loại: ${data.pos}`;
+        document.getElementById("popMeaning").innerText = `Nghĩa: ${data.vi}`;
+
+        popover.style.display = "block";
+        popover.style.left = event.clientX + 10 + "px";
+        popover.style.top = event.clientY + 10 + "px";
+
+        setTimeout(() => {
+          popover.style.display = "none";
+        }, 2500);
+      }
+
+      document.addEventListener("click", () => {
+        document.getElementById("wordPopover").style.display = "none";
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        renderDialogueGroup(part1Data, "dialoguePart1");
+        renderDialogueGroup(part2Data, "dialoguePart2");
+        renderDialogueGroup(part3Data, "dialoguePart3");
+        renderDialogueGroup(part4Data, "dialoguePart4");
+        renderDialogueGroup(part5Data, "dialoguePart5");
+      });
+    </script>
+  </body>
+</html>

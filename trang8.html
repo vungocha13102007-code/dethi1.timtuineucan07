@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài Tập Cú Pháp - Trang 8</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ==========================================================
+         BẢNG MÀU THEME HÌNH 5 PALETTE
+         ========================================================== */
+      :root {
+        --tea-leaves: #4e5138;
+        --sage: #80926f;
+        --elise: #d4d3b3;
+        --parchment: #dfdac2;
+        --brie: #e5dcb1;
+
+        --text-dark: #2c3021;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.96);
+        --shadow: 0 8px 25px rgba(78, 81, 56, 0.12);
+        --correct: #2e7d32;
+        --wrong: #c62828;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--parchment);
+        color: var(--text-dark);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUẨN MẪU === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* === HEADER === */
+      .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .page-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      .page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* === SECTION CARD === */
+      .exercise-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--sage);
+        margin-bottom: 30px;
+        padding: 25px;
+      }
+
+      .card-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px dashed var(--elise);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* TỪ CHO TRƯỚC (WORD BANK) */
+      .word-bank {
+        background-color: var(--brie);
+        border: 1px solid var(--sage);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .word-tag {
+        background-color: var(--white);
+        color: var(--tea-leaves);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-family: "Noto Serif SC", serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: 1px solid var(--sage);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      /* QUESTION LIST */
+      .q-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .q-item {
+        background: var(--white);
+        padding: 18px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--elise);
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      .q-dialogue {
+        font-family: "Noto Serif SC", serif;
+        color: var(--text-dark);
+      }
+
+      .q-speaker {
+        font-weight: 700;
+        color: var(--tea-leaves);
+        margin-right: 6px;
+      }
+
+      .blank-select {
+        padding: 4px 8px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        border: 2px solid var(--sage);
+        border-radius: 8px;
+        background-color: var(--brie);
+        outline: none;
+        cursor: pointer;
+        margin: 0 4px;
+      }
+
+      .blank-select:focus {
+        border-color: var(--tea-leaves);
+        background-color: var(--white);
+      }
+
+      /* FEEDBACK STYLES */
+      .explanation {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 14px;
+        background-color: rgba(229, 220, 177, 0.4);
+        border-left: 4px solid var(--sage);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+      }
+
+      .explanation.show {
+        display: block;
+      }
+
+      .status-icon {
+        margin-left: 8px;
+        font-weight: 800;
+      }
+      .correct-icon {
+        color: var(--correct);
+      }
+      .wrong-icon {
+        color: var(--wrong);
+      }
+
+      /* BUTTONS */
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .btn-action {
+        flex: 1;
+        padding: 14px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-submit {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+      }
+      .btn-submit:hover {
+        background-color: #383a28;
+      }
+
+      .btn-reset {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+      .btn-reset:hover {
+        background-color: #687759;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item active">
+          <i class="fa-solid fa-graduation-cap"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>BÀI TẬP VỀ NHÀ (VP-BTVN)</h1>
+        <p>Luyện tập ngữ pháp & Điền từ phù hợp</p>
+      </header>
+
+      <!-- PHẦN 1: BÀI TẬP HỘI THOẠI -->
+      <section class="exercise-card">
+        <h2 class="card-title">
+          <i class="fa-solid fa-comments"></i> Phần 1: Điền từ vào đoạn hội
+          thoại (6 - 10)
+        </h2>
+
+        <!-- Ngân hàng từ Phần 1 -->
+        <div class="word-bank">
+          <span class="word-tag">顺便 (shùnbiàn)</span>
+          <span class="word-tag">打折 (dǎzhé)</span>
+          <span class="word-tag">流行 (liúxíng)</span>
+          <span class="word-tag">台 (tái)</span>
+          <span class="word-tag">家具 (jiājù)</span>
+        </div>
+
+        <div class="q-list">
+          <!-- Câu 6 -->
+          <div class="q-item">
+            <div class="q-dialogue">
+              <p>
+                ❻ <span class="q-speaker">A:</span> 这条红裙子你穿着挺好看的。
+              </p>
+              <p>
+                &nbsp;&nbsp;&nbsp;<span class="q-speaker">B:</span>
+                不过今年不怎么
+                <select class="blank-select" id="p1-q6">
+                  <option value="">-- Chọn --</option>
+                  <option value="顺便">顺便</option>
+                  <option value="打折">打折</option>
+                  <option value="流行">流行</option>
+                  <option value="台">台</option>
+                  <option value="家具">家具</option>
+                </select>
+                这个颜色。
+              </p>
+            </div>
+            <span id="p1-icon6" class="status-icon"></span>
+            <div id="p1-exp6" class="explanation">
+              <strong>Đáp án: 流行 (Thịnh hành / Thịnh hành)</strong><br />
+              <em>Dịch:</em> A: Chiếc váy màu đỏ này bạn mặc rất đẹp. - B: Nhưng
+              năm nay màu này không thịnh hành lắm.
+            </div>
+          </div>
+
+          <!-- Câu 7 -->
+          <div class="q-item">
+            <div class="q-dialogue">
+              <p>
+                ❼
+                <span class="q-speaker">A:</span>
+                小王，又去逛街了？买什么东西了？
+              </p>
+              <p>
+                &nbsp;&nbsp;&nbsp;<span class="q-speaker">B:</span>
+                现在正是换季，好多商店都在
+                <select class="blank-select" id="p1-q7">
+                  <option value="">-- Chọn --</option>
+                  <option value="顺便">顺便</option>
+                  <option value="打折">打折</option>
+                  <option value="流行">流行</option>
+                  <option value="台">台</option>
+                  <option value="家具">家具</option>
+                </select>
+                ，你看，这些东西都比平时便宜了一半还多。
+              </p>
+            </div>
+            <span id="p1-icon7" class="status-icon"></span>
+            <div id="p1-exp7" class="explanation">
+              <strong>Đáp án: 打折 (Giảm giá)</strong><br />
+              <em>Dịch:</em> A: Tiểu Vương, lại đi dạo phố à? Mua gì thế? - B:
+              Bây giờ đang là lúc giao mùa, rất nhiều cửa hàng đang giảm giá,
+              bạn xem này, mấy món này rẻ hơn bình thường hơn một nửa.
+            </div>
+          </div>
+
+          <!-- Câu 8 -->
+          <div class="q-item">
+            <div class="q-dialogue">
+              <p>
+                ❽ <span class="q-speaker">A:</span> 我想换
+                <select class="blank-select" id="p1-q8">
+                  <option value="">-- Chọn --</option>
+                  <option value="顺便">顺便</option>
+                  <option value="打折">打折</option>
+                  <option value="流行">流行</option>
+                  <option value="台">台</option>
+                  <option value="家具">家具</option>
+                </select>
+                笔记本电脑，你知道哪种好吗？
+              </p>
+              <p>
+                &nbsp;&nbsp;&nbsp;<span class="q-speaker">B:</span>
+                我也不太清楚，你先上网看看吧，多比较比较，然后再做决定。
+              </p>
+            </div>
+            <span id="p1-icon8" class="status-icon"></span>
+            <div id="p1-exp8" class="explanation">
+              <strong
+                >Đáp án: 台 (Lượng từ "chiếc/cái" cho máy móc, máy tính)</strong
+              ><br />
+              <em>Dịch:</em> A: Tôi muốn đổi một chiếc máy tính xách tay, bạn
+              biết loại nào tốt không? - B: Tôi cũng không rõ lắm, bạn lên mạng
+              xem trước đi, so sánh nhiều hơn rồi mới quyết định.
+            </div>
+          </div>
+
+          <!-- Câu 9 -->
+          <div class="q-item">
+            <div class="q-dialogue">
+              <p>
+                ❾
+                <span class="q-speaker">A:</span>
+                今天是小王请客？他有什么高兴事呀？
+              </p>
+              <p>
+                &nbsp;&nbsp;&nbsp;<span class="q-speaker">B:</span>
+                他搬新家了，晚上请老同学们去家里吃饭，
+                <select class="blank-select" id="p1-q9">
+                  <option value="">-- Chọn --</option>
+                  <option value="顺便">顺便</option>
+                  <option value="打折">打折</option>
+                  <option value="流行">流行</option>
+                  <option value="台">台</option>
+                  <option value="家具">家具</option>
+                </select>
+                看看他的新房子。
+              </p>
+            </div>
+            <span id="p1-icon9" class="status-icon"></span>
+            <div id="p1-exp9" class="explanation">
+              <strong>Đáp án: 顺便 (Nhận tiện / Nhân thể)</strong><br />
+              <em>Dịch:</em> A: Hôm nay Tiểu Vương đãi khách à? Anh ấy có chuyện
+              gì vui thế? - B: Anh ấy chuyển sang nhà mới, tối nay mời các bạn
+              học cũ về nhà ăn cơm, tiện thể xem nhà mới của anh ấy.
+            </div>
+          </div>
+
+          <!-- Câu 10 -->
+          <div class="q-item">
+            <div class="q-dialogue">
+              <p>
+                ❿ <span class="q-speaker">A:</span> 咱们这些
+                <select class="blank-select" id="p1-q10">
+                  <option value="">-- Chọn --</option>
+                  <option value="顺便">顺便</option>
+                  <option value="打折">打折</option>
+                  <option value="流行">流行</option>
+                  <option value="台">台</option>
+                  <option value="家具">家具</option>
+                </select>
+                都旧了，这次搬家，我们换新的。
+              </p>
+              <p>
+                &nbsp;&nbsp;&nbsp;<span class="q-speaker">B:</span>
+                沙发换颜色亮一点儿的，现在这个颜色太深。
+              </p>
+            </div>
+            <span id="p1-icon10" class="status-icon"></span>
+            <div id="p1-exp10" class="explanation">
+              <strong>Đáp án: 家具 (Đồ nội thất / Đồ gỗ)</strong><br />
+              <em>Dịch:</em> A: Đồ nội thất của chúng mình đều cũ rồi, lần
+              chuyển nhà này chúng mình đổi đồ mới đi. - B: Ghế sofa đổi sang
+              màu sáng hơn chút, màu hiện tại tối quá.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 2: PHÂN BIỆT LƯỢNG TỪ 次 VÀ 遍 -->
+      <section class="exercise-card">
+        <h2 class="card-title">
+          <i class="fa-solid fa-list-ol"></i> Phần 2: Phân biệt lượng từ 遍 / 次
+          (1 - 6)
+        </h2>
+
+        <!-- Ngân hàng từ Phần 2 -->
+        <div class="word-bank">
+          <span class="word-tag">次 (cì) - Lần (nói chung)</span>
+          <span class="word-tag"
+            >遍 (biàn) - Lần (toàn bộ từ đầu đến cuối)</span
+          >
+        </div>
+
+        <div class="q-list">
+          <!-- Câu 1 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (1) 我已经去过两
+              <select class="blank-select" id="p2-q1">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              长城了。
+            </span>
+            <span id="p2-icon1" class="status-icon"></span>
+            <div id="p2-exp1" class="explanation">
+              <strong>Đáp án: 次</strong><br />
+              <em>Dịch:</em> Tôi đã đi Trường Thành hai lần rồi.<br />
+              <em>Giải thích:</em> Hành động di chuyển, đi lại đến địa điểm dùng
+              "次".
+            </div>
+          </div>
+
+          <!-- Câu 2 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (2) 那个展览我看过一
+              <select class="blank-select" id="p2-q2">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon2" class="status-icon"></span>
+            <div id="p2-exp2" class="explanation">
+              <strong>Đáp án: 次 (hoặc 遍)</strong><br />
+              <em>Dịch:</em> Buổi triển lãm đó tôi đã xem qua một lần.<br />
+              <em>Giải thích:</em> Nói về trải nghiệm xem triển lãm thường dùng
+              "次".
+            </div>
+          </div>
+
+          <!-- Câu 3 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (3) 这本小说我看过一
+              <select class="blank-select" id="p2-q3">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon3" class="status-icon"></span>
+            <div id="p2-exp3" class="explanation">
+              <strong>Đáp án: 遍 (hoặc 次)</strong><br />
+              <em>Dịch:</em> Cuốn tiểu thuyết này tôi đã đọc qua một lần (từ đầu
+              đến cuối).<br />
+              <em>Giải thích:</em> Xem/đọc trọn vẹn một cuốn sách từ đầu tới
+              cuối ưu tiên dùng "遍".
+            </div>
+          </div>
+
+          <!-- Câu 4 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (4) 今天的课文我已经读了八
+              <select class="blank-select" id="p2-q4">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              了。
+            </span>
+            <span id="p2-icon4" class="status-icon"></span>
+            <div id="p2-exp4" class="explanation">
+              <strong>Đáp án: 遍</strong><br />
+              <em>Dịch:</em> Bài đọc hôm nay tôi đã đọc 8 lần (đọc toàn bộ bài)
+              rồi.<br />
+              <em>Giải thích:</em> Đọc bài khóa, ôn bài kỹ lưỡng toàn văn dùng
+              "遍".
+            </div>
+          </div>
+
+          <!-- Câu 5 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (5) 去年我爸爸来/去过一
+              <select class="blank-select" id="p2-q5">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              北京。
+            </span>
+            <span id="p2-icon5" class="status-icon"></span>
+            <div id="p2-exp5" class="explanation">
+              <strong>Đáp án: 次</strong><br />
+              <em>Dịch:</em> Năm ngoái bố tôi từng đến/đi Bắc Kinh một lần.<br />
+              <em>Giải thích:</em> Chuyến đi, tần suất di chuyển địa điểm dùng
+              "次".
+            </div>
+          </div>
+
+          <!-- Câu 6 -->
+          <div class="q-item">
+            <span class="q-dialogue">
+              (6) 老师，让我们再听一
+              <select class="blank-select" id="p2-q6">
+                <option value="">-- Chọn --</option>
+                <option value="次">次</option>
+                <option value="遍">遍</option>
+              </select>
+              录音，好吗？
+            </span>
+            <span id="p2-icon6" class="status-icon"></span>
+            <div id="p2-exp6" class="explanation">
+              <strong>Đáp án: 遍 (hoặc 次)</strong><br />
+              <em>Dịch:</em> Thầy/Cô ơi, cho chúng em nghe lại một lần (toàn bộ)
+              ghi âm nữa được không ạ?<br />
+              <em>Giải thích:</em> Nghe trọn vẹn lại một đoạn ghi âm/bài nghe
+              dùng "遍".
+            </div>
+          </div>
+        </div>
+
+        <!-- NÚT ĐIỀU KHIỂN -->
+        <div class="btn-group">
+          <button class="btn-action btn-submit" onclick="checkAnswers()">
+            <i class="fa-solid fa-check-circle"></i> Kiểm Tra Đáp Án
+          </button>
+          <button class="btn-action btn-reset" onclick="resetForm()">
+            <i class="fa-solid fa-rotate-right"></i> Làm Lại
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ĐÁP ÁN ĐÚNG PHẦN 1
+      const correctAnswersP1 = {
+        6: "流行",
+        7: "打折",
+        8: "台",
+        9: "顺便",
+        10: "家具",
+      };
+
+      // ĐÁP ÁN ĐÚNG PHẦN 2
+      const correctAnswersP2 = {
+        1: "次",
+        2: "次",
+        3: "遍",
+        4: "遍",
+        5: "次",
+        6: "遍",
+      };
+
+      function checkAnswers() {
+        // Kiểm tra Phần 1
+        for (let i = 6; i <= 10; i++) {
+          const userVal = document.getElementById(`p1-q${i}`).value;
+          const iconEl = document.getElementById(`p1-icon${i}`);
+          const expEl = document.getElementById(`p1-exp${i}`);
+
+          if (userVal === correctAnswersP1[i]) {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-check correct-icon"></i>`;
+          } else {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-xmark wrong-icon"></i>`;
+          }
+          expEl.classList.add("show");
+        }
+
+        // Kiểm tra Phần 2
+        for (let i = 1; i <= 6; i++) {
+          const userVal = document.getElementById(`p2-q${i}`).value;
+          const iconEl = document.getElementById(`p2-icon${i}`);
+          const expEl = document.getElementById(`p2-exp${i}`);
+
+          // Câu 2, 3, 6 có thể chấp nhận cả 次 hoặc 遍 tùy ngữ cảnh
+          let isCorrect = userVal === correctAnswersP2[i];
+          if (
+            (i === 2 || i === 3 || i === 6) &&
+            (userVal === "次" || userVal === "遍")
+          ) {
+            isCorrect = true;
+          }
+
+          if (isCorrect) {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-check correct-icon"></i>`;
+          } else {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-xmark wrong-icon"></i>`;
+          }
+          expEl.classList.add("show");
+        }
+      }
+
+      function resetForm() {
+        // Reset Phần 1
+        for (let i = 6; i <= 10; i++) {
+          document.getElementById(`p1-q${i}`).value = "";
+          document.getElementById(`p1-icon${i}`).innerHTML = "";
+          document.getElementById(`p1-exp${i}`).classList.remove("show");
+        }
+
+        // Reset Phần 2
+        for (let i = 1; i <= 6; i++) {
+          document.getElementById(`p2-q${i}`).value = "";
+          document.getElementById(`p2-icon${i}`).innerHTML = "";
+          document.getElementById(`p2-exp${i}`).classList.remove("show");
+        }
+      }
+    </script>
+  </body>
+</html>

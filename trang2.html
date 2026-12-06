@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang 2 - Bài Khóa (课文)</title>
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* === BẢNG MÀU PALETTE THEME === */
+      :root {
+        --brie: #e5dc11;
+        --parchment: #dfdac2;
+        --elise: #d4d3b3;
+        --sage: #80926f;
+        --tea-leaves: #4e5138;
+        --bg-main: #f5f4ee;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --shadow: 0 4px 15px rgba(78, 81, 56, 0.12);
+        --highlight-bg: #f2f1e6;
+        --highlight-border: var(--sage);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--tea-leaves);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUYỂN TRANG === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        border-bottom: 3px solid var(--sage);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        color: var(--parchment);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: var(--white);
+        box-shadow: 0 0 10px rgba(128, 146, 111, 0.5);
+        font-weight: 700;
+      }
+
+      /* === HEADER === */
+      header.page-header {
+        text-align: center;
+        padding: 15px 0 20px;
+      }
+
+      header.page-header h1 {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      header.page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      /* === SECTION CONTAINER === */
+      .section-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--elise);
+      }
+
+      .section-title {
+        font-size: 1.35rem;
+        color: var(--tea-leaves);
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .scene-desc {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-style: italic;
+        margin-bottom: 20px;
+        font-weight: 600;
+        border-left: 4px solid var(--sage);
+      }
+
+      /* === BÀI KHÓA === */
+      .dialogue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dialogue-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        border-left: 5px solid var(--sage);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+      }
+
+      .dialogue-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background-color: var(--white);
+      }
+
+      .sentence-cn {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .speaker-tag {
+        background-color: var(--elise);
+        color: var(--tea-leaves);
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        margin-right: 8px;
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* === CÁC CHỮ VÀ Ô TÍCH LƯU Ý === */
+      .word-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4px 6px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background-color: transparent;
+        transition: all 0.25s ease;
+      }
+
+      .word-box:hover {
+        background-color: var(--parchment);
+      }
+
+      .word-box.highlighted {
+        background-color: var(--highlight-bg);
+        border-color: var(--highlight-border);
+        box-shadow: 0 2px 6px rgba(128, 146, 111, 0.25);
+      }
+
+      .word-box.highlighted .word-text {
+        font-weight: 900;
+        color: var(--tea-leaves);
+      }
+
+      .word-text {
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .note-checkbox-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        cursor: pointer;
+      }
+
+      .note-checkbox-label input[type="checkbox"] {
+        accent-color: var(--sage);
+        cursor: pointer;
+        width: 12px;
+        height: 12px;
+      }
+
+      .toggle-btn {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .toggle-btn.active {
+        transform: rotate(180deg);
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      /* Chi tiết dịch & ngữ pháp */
+      .dialogue-details {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease-out,
+          padding 0.3s ease;
+        background-color: rgba(223, 218, 194, 0.3);
+        border-top: 1px dashed var(--sage);
+        padding: 0 20px;
+      }
+
+      .dialogue-details.open {
+        max-height: 500px;
+        padding: 16px 20px;
+      }
+
+      .trans-pinyin {
+        font-size: 1.05rem;
+        color: var(--sage);
+        font-style: italic;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .trans-vi {
+        font-size: 1.05rem;
+        color: var(--tea-leaves);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .grammar-notes {
+        background-color: var(--white);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        border: 1px solid var(--elise);
+      }
+
+      /* === POPOVER TRA TỪ === */
+      .word-popover {
+        position: fixed;
+        display: none;
+        background: var(--tea-leaves);
+        color: var(--white);
+        padding: 12px 16px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        z-index: 10000;
+        pointer-events: none;
+        border: 1px solid var(--sage);
+      }
+
+      .pop-pinyin {
+        color: var(--parchment);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CỐ ĐỊNH CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item active">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>BÀI KHÓA (课文)</h1>
+        <p>Nội dung bài học theo giáo trình</p>
+      </header>
+
+      <!-- PHẦN 1: TÔI ĐÃ TỪNG UỐNG THUỐC BẮC -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-notes-medical"></i> (一) 我吃过中药 - Tôi đã
+          từng uống thuốc Bắc
+        </h2>
+
+        <div class="scene-desc">(山本和爱德华谈来中国后的经历……)</div>
+
+        <div class="dialogue-list" id="dialoguePart1"></div>
+      </section>
+
+      <!-- PHẦN 2: TRƯỚC ĐÂY BẠN ĐÃ TỪNG ĐẾN TRUNG QUỐC CHƯA -->
+      <section class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-plane-arrival"></i> (二) 你以前来过中国吗 -
+          Trước đây bạn từng đến Trung Quốc chưa?
+        </h2>
+
+        <div class="dialogue-list" id="dialoguePart2"></div>
+      </section>
+    </div>
+
+    <!-- POPOVER TRA TỪ -->
+    <div id="wordPopover" class="word-popover">
+      <div id="popPinyin" class="pop-pinyin"></div>
+      <div id="popPos"></div>
+      <div id="popMeaning"></div>
+    </div>
+
+    <script>
+      // Từ điển tra từ nhanh
+      const dictData = {
+        中药: {
+          py: "zhōngyào",
+          pos: "Danh từ",
+          vi: "Thuốc Bắc / Thuốc Đông y",
+        },
+        感冒: { py: "gǎnmào", pos: "Động từ/Danh từ", vi: "Cảm cúm" },
+        住院: { py: "zhùyuàn", pos: "Động từ", vi: "Nằm viện" },
+        中医: { py: "zhōngyī", pos: "Danh từ", vi: "Thầy thuốc Đông y" },
+        苦: { py: "kǔ", pos: "Tính từ", vi: "Đắng" },
+        中成药: {
+          py: "zhōngchéngyào",
+          pos: "Danh từ",
+          vi: "Thuốc Bắc chế sẵn",
+        },
+        按摩: { py: "ànmó", pos: "Động từ", vi: "Mát-xa, xoa bóp" },
+        针灸: { py: "zhēnjiǔ", pos: "Động từ/Danh từ", vi: "Châm cứu" },
+        扎针: { py: "zhā zhēn", pos: "Động từ", vi: "Châm kim" },
+        烤鸭: { py: "kǎoyā", pos: "Danh từ", vi: "Vịt quay" },
+        京剧: { py: "jīngjù", pos: "Danh từ", vi: "Kinh kịch" },
+        经历: {
+          py: "jīnglì",
+          pos: "Danh từ/Động từ",
+          vi: "Trải nghiệm / Trải qua",
+        },
+        哈尔滨: { py: "Hā'ěrbīn", pos: "Danh từ riêng", vi: "Cáp Nhĩ Tân" },
+        海南岛: { py: "Hǎinándǎo", pos: "Danh từ riêng", vi: "Đảo Hải Nam" },
+        泰山: { py: "Tàishān", pos: "Danh từ riêng", vi: "Núi Thái Sơn" },
+        西安: { py: "Xī'ān", pos: "Danh từ riêng", vi: "Tây An" },
+        敦煌: { py: "Dūnhuáng", pos: "Danh từ riêng", vi: "Đôn Hoàng" },
+        颐和园: { py: "Yíhéyuán", pos: "Danh từ riêng", vi: "Di Hòa Viên" },
+        故宫: { py: "Gùgōng", pos: "Danh từ riêng", vi: "Cố Cung" },
+        长城: { py: "Chángchéng", pos: "Danh từ riêng", vi: "Trường Thành" },
+      };
+
+      // Dữ liệu Phần 1 (Hình 1 & Hình 2)
+      const part1Data = [
+        {
+          speaker: "爱德华",
+          words: ["山本", "，", "你", "的", "感冒", "好", "了", "吗", "？"],
+          pinyin: "Shānběn, nǐ de gǎnmào hǎo le ma?",
+          translation: "Sơn Bản, bệnh cảm của bạn đã khỏi chưa?",
+          grammar:
+            "Trợ từ động thái '了' dùng ở cuối câu hỏi về sự thay đổi trạng thái.",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "好",
+            "了",
+            "。",
+            "来",
+            "中国",
+            "以后",
+            "我",
+            "已经",
+            "得",
+            "过",
+            "三次",
+            "感冒",
+            "了",
+            "。",
+          ],
+          pinyin:
+            "Hǎo le. Lái Zhōngguó yǐhòu wǒ yǐjīng dé guo sān cì gǎnmào le.",
+          translation:
+            "Khỏi rồi. Sau khi đến Trung Quốc tôi đã bị cảm 3 lần rồi.",
+          grammar:
+            "Động từ + 过 + Bổ ngữ động lượng '三次': Diễn tả trải nghiệm từng làm gì bao nhiêu lần.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["我", "一次", "病", "也", "没有", "得", "过", "。"],
+          pinyin: "Wǒ yí cì bìng yě méiyǒu dé guo.",
+          translation: "Tôi chưa từng bị bệnh một lần nào.",
+          grammar: "Cấu trúc nhấn mạnh phủ định: '一次...也/都没有+V过'.",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "你",
+            "身体",
+            "真",
+            "不错",
+            "。",
+            "我",
+            "还",
+            "住",
+            "过",
+            "一次",
+            "院",
+            "呢",
+            "，",
+            "看",
+            "过",
+            "中医",
+            "，",
+            "也",
+            "吃",
+            "过",
+            "中药",
+            "。",
+          ],
+          pinyin:
+            "Nǐ shēntǐ zhēn búcuò. Wǒ hái zhù guo yí cì yuàn ne, kàn guo zhōngyī, yě chī guo zhōngyào.",
+          translation:
+            "Sức khỏe bạn tốt thật đấy. Tôi còn từng nằm viện một lần, đã khám Đông y, cũng đã từng uống thuốc Bắc.",
+          grammar:
+            "Động từ ly hợp '住院' tách ra khi đi với bổ ngữ: 住过一次院.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["听说", "中药", "很", "苦", "，", "是", "吗", "？"],
+          pinyin: "Tīngshuō zhōngyào hěn kǔ, shì ma?",
+          translation: "Nghe nói thuốc Bắc rất đắng, có đúng không?",
+          grammar:
+            "Dùng '听说' để tường thuật lại thông tin nghe từ người khác.",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "有",
+            "的",
+            "苦",
+            "，",
+            "有",
+            "的",
+            "不",
+            "苦",
+            "。",
+            "我",
+            "喝",
+            "的",
+            "是",
+            "中成药",
+            "，",
+            "甜甜",
+            "的",
+            "，",
+            "一点儿",
+            "也",
+            "不",
+            "苦",
+            "。",
+            "吃",
+            "了",
+            "这些",
+            "中药",
+            "我",
+            "的",
+            "病",
+            "就",
+            "好",
+            "了",
+            "。",
+          ],
+          pinyin:
+            "Yǒu de kǔ, yǒu de bù kǔ. Wǒ hē de shì zhōngchéngyào, tiántián de, yìdiǎnr yě bù kǔ. Chī le zhèxiē zhōngyào wǒ de bìng jiù hǎo le.",
+          translation:
+            "Có loại đắng, có loại không đắng. Loại tôi uống là thuốc Bắc chế sẵn, ngọt ngọt, không đắng chút nào. Uống mấy loại thuốc Bắc này là bệnh tôi khỏi luôn.",
+          grammar:
+            "Hình thức lặp lại tính từ '甜甜的' làm tăng mức độ miêu tả sinh động.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["我", "听说", "中医", "看病", "很", "有", "意思", "。"],
+          pinyin: "Wǒ tīngshuō zhōngyī kànbìng hěn yǒu yìsi.",
+          translation: "Tôi nghe nói thầy thuốc Đông y khám bệnh rất thú vị.",
+          grammar: "'很有意思' mang nghĩa là rất thú vị, có ý nghĩa.",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "中医",
+            "看病",
+            "不",
+            "化验",
+            "，",
+            "只",
+            "用",
+            "手",
+            "摸一摸",
+            "脉",
+            "就",
+            "给",
+            "你",
+            "开",
+            "药方",
+            "。",
+            "还",
+            "用",
+            "按摩",
+            "、",
+            "针灸",
+            "等",
+            "方法",
+            "给",
+            "病人",
+            "治病",
+            "。",
+          ],
+          pinyin:
+            "Zhōngyī kànbìng bù huàyàn, zhǐ yòng shǒu mō yi mō mài jiù gěi nǐ kāi yàofāng. Hái yòng ànmó, zhēnjiǔ děng fāngfǎ gěi bìngrén zhìbìng.",
+          translation:
+            "Đông y khám bệnh không cần xét nghiệm, chỉ dùng tay bắt mạch là kê đơn thuốc cho bạn. Còn dùng các phương pháp như xoa bóp, châm cứu để chữa bệnh cho bệnh nhân.",
+          grammar:
+            "Động từ lặp lại có '一': '摸一摸' diễn tả động tác diễn ra ngắn, thử nghiệm.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["是", "打针", "吗", "？"],
+          pinyin: "Shì dǎzhēn ma?",
+          translation: "Là tiêm thuốc à?",
+          grammar: "'打针' là động từ ly hợp chỉ việc tiêm thuốc.",
+        },
+        {
+          speaker: "山本",
+          words: ["不是", "打针", "，", "是", "扎针", "。"],
+          pinyin: "Bú shì dǎzhēn, shì zhāzhēn.",
+          translation: "Không phải tiêm thuốc, mà là châm kim (châm cứu).",
+          grammar: "Cấu trúc khẳng định / phủ định tương phản: 不是...是...",
+        },
+        {
+          speaker: "爱德华",
+          words: ["你", "针灸", "过", "吗", "？"],
+          pinyin: "Nǐ zhēnjiǔ guo ma?",
+          translation: "Bạn đã từng châm cứu chưa?",
+          grammar: "Câu hỏi trải nghiệm: V + 过 + 吗?",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "我",
+            "按摩",
+            "过",
+            "，",
+            "没有",
+            "针灸",
+            "过",
+            "，",
+            "但是",
+            "见",
+            "过",
+            "。",
+          ],
+          pinyin: "Wǒ ànmó guo, méiyǒu zhēnjiǔ guo, dànshì jiàn guo.",
+          translation:
+            "Tôi từng xoa bóp rồi, chưa từng châm cứu, nhưng đã nhìn thấy qua.",
+          grammar: "Phủ định của trải nghiệm: 没有 + V + 过.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["是", "什么", "样", "的", "针", "呢", "？"],
+          pinyin: "Shì shénme yàng de zhēn ne?",
+          translation: "Là loại kim như thế nào vậy?",
+          grammar: "'什么样的': Dùng để hỏi về hình dáng, đặc điểm của vật.",
+        },
+        {
+          speaker: "山本",
+          words: ["是", "一种", "很", "细", "很", "细", "的", "针", "。"],
+          pinyin: "Shì yì zhǒng hěn xì hěn xì de zhēn.",
+          translation: "Là một loại kim rất là nhỏ mịn.",
+          grammar:
+            "Lặp lại tính từ '很细很细' nhấn mạnh mức độ cực kỳ nhỏ/mảnh.",
+        },
+        {
+          speaker: "爱德华",
+          words: ["没", "见", "过", "。"],
+          pinyin: "Méi jiàn guo.",
+          translation: "Chưa từng nhìn thấy bao giờ.",
+          grammar: "Rút gọn của '没有见过'.",
+        },
+      ];
+
+      // Dữ liệu Phần 2 (Hình 3 & Hình 4)
+      const part2Data = [
+        {
+          speaker: "罗兰",
+          words: [
+            "山本",
+            "，",
+            "听说",
+            "你",
+            "曾经",
+            "来",
+            "过",
+            "中国",
+            "，",
+            "是",
+            "吗",
+            "？",
+          ],
+          pinyin: "Shānběn, tīngshuō nǐ céngjīng lái guo Zhōngguó, shì ma?",
+          translation:
+            "Sơn Bản, nghe nói bạn từng đến Trung Quốc rồi phải không?",
+          grammar:
+            "Phó từ '曾经' kết hợp với trợ từ '过' nhấn mạnh trải nghiệm trong quá khứ.",
+        },
+        {
+          speaker: "山本",
+          words: ["是", "啊", "，", "来", "过", "一次", "。", "你", "呢", "？"],
+          pinyin: "Shì a, lái guo yí cì. Nǐ ne?",
+          translation: "Đúng vậy, từng đến một lần. Còn bạn thì sao?",
+          grammar: "Dùng '你呢？' để hỏi ngược lại người đối thoại.",
+        },
+        {
+          speaker: "罗兰",
+          words: [
+            "我",
+            "没有",
+            "来",
+            "过",
+            "，",
+            "这是",
+            "第一次",
+            "。",
+            "你",
+            "都",
+            "去",
+            "过",
+            "什么",
+            "地方",
+            "？",
+          ],
+          pinyin:
+            "Wǒ méiyǒu lái guo, zhè shì dì-yī cì. Nǐ dōu qù guo shénme dìfang?",
+          translation:
+            "Tôi chưa từng đến, đây là lần đầu tiên. Bạn đã đi những đâu rồi?",
+          grammar: "Số thứ tự: 第 + Số đếm + Lượng từ (第一次).",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "我",
+            "已经",
+            "去",
+            "过",
+            "好多",
+            "地方",
+            "了",
+            "。",
+            "北边",
+            "去",
+            "过",
+            "哈尔滨",
+            "，",
+            "南边",
+            "到",
+            "过",
+            "海南岛",
+            "，",
+            "东边",
+            "上",
+            "过",
+            "泰山",
+            "，",
+            "西边",
+            "去",
+            "过",
+            "西安",
+            "和",
+            "敦煌",
+            "。",
+          ],
+          pinyin:
+            "Wǒ yǐjīng qù guo hǎoduō dìfang le. Běibian qù guo Hā'ěrbīn, nánbian dào guo Hǎinándǎo, dōngbian shàng guo Tàishān, xībian qù guo Xī'ān hé Dūnhuáng.",
+          translation:
+            "Tôi đã đi rất nhiều nơi rồi. Phía Bắc từng đi Cáp Nhĩ Tân, phía Nam từng đến đảo Hải Nam, phía Đông từng leo núi Thái Sơn, phía Tây từng đi Tây An và Đôn Hoàng.",
+          grammar: "Liệt kê các phương hướng: 北边, 南边, 东边, 西边.",
+        },
+        {
+          speaker: "罗兰",
+          words: [
+            "你",
+            "去",
+            "过",
+            "的",
+            "地方",
+            "真",
+            "不少",
+            "。",
+            "来",
+            "中国",
+            "以后",
+            "，",
+            "我",
+            "只",
+            "去",
+            "过",
+            "颐和园",
+            "、",
+            "故宫",
+            "和",
+            "长城",
+            "。",
+          ],
+          pinyin:
+            "Nǐ qù guo de dìfang zhēn bù shǎo. Lái Zhōngguó yǐhòu, wǒ zhǐ qù guo Yíhéyuán, Gùgōng hé Chángchéng.",
+          translation:
+            "Những nơi bạn đi qua thật không ít. Sau khi đến Trung Quốc, tôi mới chỉ đi Di Hòa Viên, Cố Cung và Trường Thành.",
+          grammar:
+            "Cụm danh từ làm định ngữ: '你去过的地方' (Những nơi mà bạn đã từng đi).",
+        },
+        {
+          speaker: "山本",
+          words: ["习惯", "吃", "中餐", "了", "吗", "？"],
+          pinyin: "Xíguàn chī zhōngcān le ma?",
+          translation: "Bạn đã quen ăn đồ ăn Trung Quốc chưa?",
+          grammar: "Động từ '习惯' (quen với).",
+        },
+        {
+          speaker: "罗兰",
+          words: ["早就", "习惯", "了", "。"],
+          pinyin: "Zǎojiù xíguàn le.",
+          translation: "Đã sớm quen rồi.",
+          grammar:
+            "'早就...了': Biểu thị sự việc đã hoàn thành hoặc đạt tới từ lâu.",
+        },
+        {
+          speaker: "山本",
+          words: ["你", "吃", "过", "哪些", "中国菜", "？"],
+          pinyin: "Nǐ chī guo nǎxiē zhōngguócài?",
+          translation: "Bạn đã từng ăn qua những món Trung Quốc nào?",
+          grammar: "Đại từ '哪些' dùng để hỏi danh sách/số nhiều.",
+        },
+        {
+          speaker: "罗兰",
+          words: [
+            "吃",
+            "过",
+            "很多",
+            "。",
+            "最",
+            "喜欢",
+            "吃",
+            "的",
+            "是",
+            "北京",
+            "烤鸭",
+            "。",
+            "你",
+            "爱",
+            "吃",
+            "什么",
+            "？",
+          ],
+          pinyin:
+            "Chī guo hěn duō. Zuì xǐhuan chī de shì Běijīng kǎoyā. Nǐ ài chī shénme?",
+          translation:
+            "Ăn qua rất nhiều rồi. Món thích ăn nhất là vịt quay Bắc Kinh. Bạn thích ăn gì?",
+          grammar: "Phó từ so sánh nhất: 最 + Động từ/Tính từ (最喜欢).",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "中国菜",
+            "我",
+            "都",
+            "爱",
+            "吃",
+            "。",
+            "还",
+            "爱",
+            "吃",
+            "烤白薯",
+            "、",
+            "糖葫芦",
+            "什么",
+            "的",
+            "。",
+          ],
+          pinyin:
+            "Zhōngguócài wǒ dōu ài chī. Hái ài chī kǎobáishǔ, tánghúlu shénme de.",
+          translation:
+            "Món Trung Quốc tôi đều thích ăn. Còn thích ăn khoai lang nướng, kẹo hồ lô các kiểu nữa.",
+          grammar:
+            "Dùng '什么的' ở cuối câu để liệt kê tương đương với 'vân vân'.",
+        },
+        {
+          speaker: "罗兰",
+          words: ["看", "过", "京剧", "吗", "？"],
+          pinyin: "Kàn guo jīngjù ma?",
+          translation: "Đã từng xem Kinh Kịch chưa?",
+          grammar: "Câu hỏi trải nghiệm rút gọn.",
+        },
+        {
+          speaker: "山本",
+          words: [
+            "没",
+            "看",
+            "过",
+            "。",
+            "听说",
+            "京剧",
+            "很",
+            "有",
+            "意思",
+            "，",
+            "我",
+            "很",
+            "想",
+            "去",
+            "看看",
+            "。",
+          ],
+          pinyin:
+            "Méi kàn guo. Tīngshuō jīngjù hěn yǒu yìsi, wǒ hěn xiǎng qù kànkan.",
+          translation:
+            "Chưa từng xem. Nghe nói Kinh Kịch rất hay, tôi rất muốn đi xem thử.",
+          grammar: "Động từ lặp lại '看看': Biểu thị thử nghiệm, nhẹ nhàng.",
+        },
+      ];
+
+      function renderDialogueGroup(dataList, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        dataList.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "dialogue-card";
+
+          let wordsHtml = "";
+          item.words.forEach((w, wIdx) => {
+            const wordId = `w_${containerId}_${index}_${wIdx}`;
+            wordsHtml += `
+              <div class="word-box" id="box_${wordId}">
+                <span class="word-text" onclick="showWordPop(event, '${w}')">${w}</span>
+                <label class="note-checkbox-label" onclick="event.stopPropagation()">
+                  <input type="checkbox" onchange="toggleHighlight('box_${wordId}', this.checked)">
+                </label>
+              </div>
+            `;
+          });
+
+          card.innerHTML = `
+            <div class="dialogue-header">
+              <div class="sentence-cn">
+                <span class="speaker-tag">${item.speaker}</span>
+                ${wordsHtml}
+              </div>
+              <button class="toggle-btn" id="arrow-${containerId}-${index}" onclick="toggleDetails('${containerId}-${index}')">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+            <div class="dialogue-details" id="details-${containerId}-${index}">
+              <div class="trans-pinyin">/${item.pinyin}/</div>
+              <div class="trans-vi">${item.translation}</div>
+              <div class="grammar-notes">
+                <b>Ghi chú ngữ pháp:</b> ${item.grammar}
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function toggleHighlight(boxId, isChecked) {
+        const box = document.getElementById(boxId);
+        if (box) {
+          if (isChecked) {
+            box.classList.add("highlighted");
+          } else {
+            box.classList.remove("highlighted");
+          }
+        }
+      }
+
+      function toggleDetails(uniqueId) {
+        const details = document.getElementById(`details-${uniqueId}`);
+        const arrow = document.getElementById(`arrow-${uniqueId}`);
+        details.classList.toggle("open");
+        arrow.classList.toggle("active");
+      }
+
+      function showWordPop(event, word) {
+        event.stopPropagation();
+        const popover = document.getElementById("wordPopover");
+        const data = dictData[word];
+
+        if (!data) return;
+
+        document.getElementById("popPinyin").innerText = `${word} [${data.py}]`;
+        document.getElementById("popPos").innerText = `Từ loại: ${data.pos}`;
+        document.getElementById("popMeaning").innerText = `Nghĩa: ${data.vi}`;
+
+        popover.style.display = "block";
+        popover.style.left = event.clientX + 10 + "px";
+        popover.style.top = event.clientY + 10 + "px";
+
+        setTimeout(() => {
+          popover.style.display = "none";
+        }, 2500);
+      }
+
+      document.addEventListener("click", () => {
+        document.getElementById("wordPopover").style.display = "none";
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        renderDialogueGroup(part1Data, "dialoguePart1");
+        renderDialogueGroup(part2Data, "dialoguePart2");
+      });
+    </script>
+  </body>
+</html>

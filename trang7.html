@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài Tập Điền Từ - Trang 7</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ==========================================================
+         BẢNG MÀU THEME HÌNH 5 PALETTE
+         ========================================================== */
+      :root {
+        --tea-leaves: #4e5138;
+        --sage: #80926f;
+        --elise: #d4d3b3;
+        --parchment: #dfdac2;
+        --brie: #e5dcb1;
+
+        --text-dark: #2c3021;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.96);
+        --shadow: 0 8px 25px rgba(78, 81, 56, 0.12);
+        --correct: #2e7d32;
+        --wrong: #c62828;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--parchment);
+        color: var(--text-dark);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUẨN MẪU === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .nav-item.active {
+        background-color: var(--sage);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* === HEADER === */
+      .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .page-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+      }
+
+      .page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* === SECTION CARD === */
+      .exercise-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--sage);
+        margin-bottom: 30px;
+        padding: 25px;
+      }
+
+      .card-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px dashed var(--elise);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* TỪ CHO TRƯỚC (WORD BANK) */
+      .word-bank {
+        background-color: var(--brie);
+        border: 1px solid var(--sage);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .word-tag {
+        background-color: var(--white);
+        color: var(--tea-leaves);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-family: "Noto Serif SC", serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: 1px solid var(--sage);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      /* QUESTION LIST */
+      .q-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .q-item {
+        background: var(--white);
+        padding: 16px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--elise);
+        font-size: 1.15rem;
+        line-height: 1.8;
+      }
+
+      .q-text {
+        font-family: "Noto Serif SC", serif;
+        color: var(--text-dark);
+      }
+
+      .blank-select {
+        padding: 4px 8px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        border: 2px solid var(--sage);
+        border-radius: 8px;
+        background-color: var(--brie);
+        outline: none;
+        cursor: pointer;
+        margin: 0 4px;
+      }
+
+      .blank-select:focus {
+        border-color: var(--tea-leaves);
+        background-color: var(--white);
+      }
+
+      /* FEEDBACK STYLES */
+      .explanation {
+        display: none;
+        margin-top: 10px;
+        padding: 10px 14px;
+        background-color: rgba(229, 220, 177, 0.4);
+        border-left: 4px solid var(--sage);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-family: "Nunito", sans-serif;
+        color: var(--text-dark);
+      }
+
+      .explanation.show {
+        display: block;
+      }
+
+      .status-icon {
+        margin-left: 8px;
+        font-weight: 800;
+      }
+      .correct-icon {
+        color: var(--correct);
+      }
+      .wrong-icon {
+        color: var(--wrong);
+      }
+
+      /* BUTTONS */
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .btn-action {
+        flex: 1;
+        padding: 14px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-submit {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+      }
+      .btn-submit:hover {
+        background-color: #383a28;
+      }
+
+      .btn-reset {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+      .btn-reset:hover {
+        background-color: #687759;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item active">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-graduation-cap"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>BÀI TẬP VỀ NHÀ (VH-BTVN)</h1>
+        <p>Chọn từ thích hợp điền vào chỗ trống</p>
+      </header>
+
+      <!-- PHẦN 1 -->
+      <section class="exercise-card">
+        <h2 class="card-title">
+          <i class="fa-solid fa-pen-field"></i> Phần 1: Chọn từ điền vào chỗ
+          trống (1 - 5)
+        </h2>
+
+        <!-- Ngân hàng từ Phần 1 -->
+        <div class="word-bank">
+          <span class="word-tag">收到 (shōudào)</span>
+          <span class="word-tag">邀请 (yāoqǐng)</span>
+          <span class="word-tag">考虑 (kǎolǜ)</span>
+          <span class="word-tag">效果 (xiàoguǒ)</span>
+          <span class="word-tag">任何 (rènhé)</span>
+        </div>
+
+        <div class="q-list">
+          <!-- Câu 1 -->
+          <div class="q-item">
+            <span class="q-text">
+              ❶
+              <select class="blank-select" id="p1-q1">
+                <option value="">-- Chọn --</option>
+                <option value="收到">收到</option>
+                <option value="邀请">邀请</option>
+                <option value="考虑">考虑</option>
+                <option value="效果">效果</option>
+                <option value="任何">任何</option>
+              </select>
+              别人吃饭，最好提前几天联系。
+            </span>
+            <span id="p1-icon1" class="status-icon"></span>
+            <div id="p1-exp1" class="explanation">
+              <strong>Đáp án: 邀请 (Mời)</strong><br />
+              <em>Dịch:</em> Mời người khác ăn cơm, tốt nhất nên liên hệ trước
+              vài ngày.<br />
+              <em>Cấu trúc:</em> 邀请别人吃饭 (Mời người khác ăn cơm).
+            </div>
+          </div>
+
+          <!-- Câu 2 -->
+          <div class="q-item">
+            <span class="q-text">
+              ❷
+              女儿喜欢在电脑上看电影，可我还是更愿意去电影院看，因为我觉得电影院的
+              <select class="blank-select" id="p1-q2">
+                <option value="">-- Chọn --</option>
+                <option value="收到">收到</option>
+                <option value="邀请">邀请</option>
+                <option value="考虑">考虑</option>
+                <option value="效果">效果</option>
+                <option value="任何">任何</option>
+              </select>
+              更好，那里更吸引我。
+            </span>
+            <span id="p1-icon2" class="status-icon"></span>
+            <div id="p1-exp2" class="explanation">
+              <strong>Đáp án: 效果 (Hiệu quả / Hiệu ứng)</strong><br />
+              <em>Dịch:</em> Con gái thích xem phim trên máy tính, nhưng tôi vẫn
+              thích đến rạp chiếu phim xem hơn, vì tôi cảm thấy hiệu ứng ở rạp
+              chiếu phim tốt hơn, ở đó thu hút tôi hơn.
+            </div>
+          </div>
+
+          <!-- Câu 3 -->
+          <div class="q-item">
+            <span class="q-text">
+              ❸ 调查发现：购买我们电脑的人中，有75%是因为
+              <select class="blank-select" id="p1-q3">
+                <option value="">-- Chọn --</option>
+                <option value="收到">收到</option>
+                <option value="邀请">邀请</option>
+                <option value="考虑">考虑</option>
+                <option value="效果">效果</option>
+                <option value="任何">任何</option>
+              </select>
+              我们广告的影响，有11%的人从来没看过我们的广告。
+            </span>
+            <span id="p1-icon3" class="status-icon"></span>
+            <div id="p1-exp3" class="explanation">
+              <strong>Đáp án: 收到 (Nhận được)</strong><br />
+              <em>Dịch:</em> Khảo sát phát hiện: Trong số những người mua máy
+              tính của chúng tôi, có 75% là vì nhận được ảnh hưởng từ quảng cáo
+              của chúng tôi, có 11% người chưa từng xem quảng cáo.
+            </div>
+          </div>
+
+          <!-- Câu 4 -->
+          <div class="q-item">
+            <span class="q-text">
+              ❹ 我把我的手机号写给你，以后遇到
+              <select class="blank-select" id="p1-q4">
+                <option value="">-- Chọn --</option>
+                <option value="收到">收到</option>
+                <option value="邀请">邀请</option>
+                <option value="考虑">考虑</option>
+                <option value="效果">效果</option>
+                <option value="任何">任何</option>
+              </select>
+              问题，你都可以和我联系，我会想办法帮你解决。
+            </span>
+            <span id="p1-icon4" class="status-icon"></span>
+            <div id="p1-exp4" class="explanation">
+              <strong>Đáp án: 任何 (Bất kỳ)</strong><br />
+              <em>Dịch:</em> Tôi viết số điện thoại cho bạn, sau này gặp bất kỳ
+              vấn đề gì, bạn đều có thể liên hệ với tôi, tôi sẽ tìm cách giúp
+              bạn giải quyết.
+            </div>
+          </div>
+
+          <!-- Câu 5 -->
+          <div class="q-item">
+            <span class="q-text">
+              ❺ 我认真
+              <select class="blank-select" id="p1-q5">
+                <option value="">-- Chọn --</option>
+                <option value="收到">收到</option>
+                <option value="邀请">邀请</option>
+                <option value="考虑">考虑</option>
+                <option value="效果">效果</option>
+                <option value="任何">任何</option>
+              </select>
+              了一个晚上，最后还是决定不去那家公司了。我想留在北京，看看还有没有别的机会。
+            </span>
+            <span id="p1-icon5" class="status-icon"></span>
+            <div id="p1-exp5" class="explanation">
+              <strong>Đáp án: 考虑 (Cân nhắc / Suy nghĩ)</strong><br />
+              <em>Dịch:</em> Tôi đã suy nghĩ nghiêm túc suốt một đêm, cuối cùng
+              vẫn quyết định không đến công ty đó nữa. Tôi muốn ở lại Bắc Kinh
+              xem còn cơ hội nào khác không.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 2 -->
+      <section class="exercise-card">
+        <h2 class="card-title">
+          <i class="fa-solid fa-pen-field"></i> Phần 2: Điền từ vào chỗ trống (1
+          - 8)
+        </h2>
+
+        <!-- Ngân hàng từ Phần 2 -->
+        <div class="word-bank">
+          <span class="word-tag">治 (zhì)</span>
+          <span class="word-tag">烤鸭 (kǎoyā)</span>
+          <span class="word-tag">感冒 (gǎnmào)</span>
+          <span class="word-tag">极了 (jí le)</span>
+          <span class="word-tag">院 (yuàn)</span>
+          <span class="word-tag">钢琴 (gāngqín)</span>
+          <span class="word-tag">菜 (cài)</span>
+          <span class="word-tag">中药 (zhōngyào)</span>
+        </div>
+
+        <div class="q-list">
+          <!-- Câu 1 -->
+          <div class="q-item">
+            <span class="q-text">
+              (1) 她听过这支
+              <select class="blank-select" id="p2-q1">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              协奏曲。
+            </span>
+            <span id="p2-icon1" class="status-icon"></span>
+            <div id="p2-exp1" class="explanation">
+              <strong>Đáp án: 钢琴 (Piano)</strong><br />
+              <em>Dịch:</em> Cô ấy từng nghe bản hòa tấu piano này.<br />
+              <em>Cụm từ:</em> 钢琴协奏曲 (Bản hòa tấu piano).
+            </div>
+          </div>
+
+          <!-- Câu 2 -->
+          <div class="q-item">
+            <span class="q-text">
+              (2) 我从来没有吃过这种
+              <select class="blank-select" id="p2-q2">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon2" class="status-icon"></span>
+            <div id="p2-exp2" class="explanation">
+              <strong>Đáp án: 菜 (Món ăn)</strong><br />
+              <em>Dịch:</em> Tôi chưa từng ăn qua món ăn loại này.
+            </div>
+          </div>
+
+          <!-- Câu 3 -->
+          <div class="q-item">
+            <span class="q-text">
+              (3) 我没有喝过
+              <select class="blank-select" id="p2-q3">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon3" class="status-icon"></span>
+            <div id="p2-exp3" class="explanation">
+              <strong>Đáp án: 中药 (Thuốc Bắc)</strong><br />
+              <em>Dịch:</em> Tôi chưa từng uống thuốc Bắc.
+            </div>
+          </div>
+
+          <!-- Câu 4 -->
+          <div class="q-item">
+            <span class="q-text">
+              (4) 他喜欢吃北京
+              <select class="blank-select" id="p2-q4">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon4" class="status-icon"></span>
+            <div id="p2-exp4" class="explanation">
+              <strong>Đáp án: 烤鸭 (Vịt quay)</strong><br />
+              <em>Dịch:</em> Anh ấy thích ăn vịt quay Bắc Kinh.
+            </div>
+          </div>
+
+          <!-- Câu 5 -->
+          <div class="q-item">
+            <span class="q-text">
+              (5) 按摩能
+              <select class="blank-select" id="p2-q5">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              好你的病，你可以试试。
+            </span>
+            <span id="p2-icon5" class="status-icon"></span>
+            <div id="p2-exp5" class="explanation">
+              <strong>Đáp án: 治 (Chữa trị)</strong><br />
+              <em>Dịch:</em> Mát-xa có thể chữa khỏi bệnh của bạn, bạn có thể
+              thử xem.
+            </div>
+          </div>
+
+          <!-- Câu 6 -->
+          <div class="q-item">
+            <span class="q-text">
+              (6) 他演奏得好
+              <select class="blank-select" id="p2-q6">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              。
+            </span>
+            <span id="p2-icon6" class="status-icon"></span>
+            <div id="p2-exp6" class="explanation">
+              <strong>Đáp án: 极了 (Cực kỳ)</strong><br />
+              <em>Dịch:</em> Anh ấy biểu diễn hay cực kỳ.<br />
+              <em>Cấu trúc:</em> Tính từ/Động từ + 得好极了.
+            </div>
+          </div>
+
+          <!-- Câu 7 -->
+          <div class="q-item">
+            <span class="q-text">
+              (7) 你住过
+              <select class="blank-select" id="p2-q7">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              吗？
+            </span>
+            <span id="p2-icon7" class="status-icon"></span>
+            <div id="p2-exp7" class="explanation">
+              <strong>Đáp án: 院 (Viện)</strong><br />
+              <em>Dịch:</em> Bạn từng nằm viện chưa?<br />
+              <em>Cụm từ:</em> 住院 (Nằm viện).
+            </div>
+          </div>
+
+          <!-- Câu 8 -->
+          <div class="q-item">
+            <span class="q-text">
+              (8) 来中国以后我得过一次
+              <select class="blank-select" id="p2-q8">
+                <option value="">-- Chọn --</option>
+                <option value="治">治</option>
+                <option value="烤鸭">烤鸭</option>
+                <option value="感冒">感冒</option>
+                <option value="极了">极了</option>
+                <option value="院">院</option>
+                <option value="钢琴">钢琴</option>
+                <option value="菜">菜</option>
+                <option value="中药">中药</option>
+              </select>
+              ，没得过别的病。
+            </span>
+            <span id="p2-icon8" class="status-icon"></span>
+            <div id="p2-exp8" class="explanation">
+              <strong>Đáp án: 感冒 (Cảm cúm)</strong><br />
+              <em>Dịch:</em> Sau khi đến Trung Quốc tôi bị cảm một lần, chưa
+              từng bị bệnh khác.
+            </div>
+          </div>
+        </div>
+
+        <!-- NÚT ĐIỀU KHIỂN -->
+        <div class="btn-group">
+          <button class="btn-action btn-submit" onclick="checkAnswers()">
+            <i class="fa-solid fa-check-circle"></i> Kiểm Tra Đáp Án
+          </button>
+          <button class="btn-action btn-reset" onclick="resetForm()">
+            <i class="fa-solid fa-rotate-right"></i> Làm Lại
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ĐÁP ÁN ĐÚNG
+      const correctAnswersP1 = {
+        1: "邀请",
+        2: "效果",
+        3: "收到",
+        4: "任何",
+        5: "考虑",
+      };
+
+      const correctAnswersP2 = {
+        1: "钢琴",
+        2: "菜",
+        3: "中药",
+        4: "烤鸭",
+        5: "治",
+        6: "极了",
+        7: "院",
+        8: "感冒",
+      };
+
+      function checkAnswers() {
+        // Kiểm tra Phần 1
+        for (let i = 1; i <= 5; i++) {
+          const userVal = document.getElementById(`p1-q${i}`).value;
+          const iconEl = document.getElementById(`p1-icon${i}`);
+          const expEl = document.getElementById(`p1-exp${i}`);
+
+          if (userVal === correctAnswersP1[i]) {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-check correct-icon"></i>`;
+          } else {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-xmark wrong-icon"></i>`;
+          }
+          expEl.classList.add("show");
+        }
+
+        // Kiểm tra Phần 2
+        for (let i = 1; i <= 8; i++) {
+          const userVal = document.getElementById(`p2-q${i}`).value;
+          const iconEl = document.getElementById(`p2-icon${i}`);
+          const expEl = document.getElementById(`p2-exp${i}`);
+
+          if (userVal === correctAnswersP2[i]) {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-check correct-icon"></i>`;
+          } else {
+            iconEl.innerHTML = `<i class="fa-solid fa-circle-xmark wrong-icon"></i>`;
+          }
+          expEl.classList.add("show");
+        }
+      }
+
+      function resetForm() {
+        // Reset Phần 1
+        for (let i = 1; i <= 5; i++) {
+          document.getElementById(`p1-q${i}`).value = "";
+          document.getElementById(`p1-icon${i}`).innerHTML = "";
+          document.getElementById(`p1-exp${i}`).classList.remove("show");
+        }
+
+        // Reset Phần 2
+        for (let i = 1; i <= 8; i++) {
+          document.getElementById(`p2-q${i}`).value = "";
+          document.getElementById(`p2-icon${i}`).innerHTML = "";
+          document.getElementById(`p2-exp${i}`).classList.remove("show");
+        }
+      }
+    </script>
+  </body>
+</html>

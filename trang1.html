@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Học Từ Vựng Tiếng Trung - Trang 1</title>
+    <!-- FontAwesome Icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* === BẢNG MÀU THEME ẢNH 1 === */
+      :root {
+        --brie: #e5dcb1;
+        --parchment: #dfdac2;
+        --elise: #d4d3b3;
+        --sage: #8d926f;
+        --tea-leaves: #4e5138;
+        --dark-text: #2c3021;
+        --white: #ffffff;
+        --shadow: 0 4px 15px rgba(78, 81, 56, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--brie);
+        color: var(--dark-text);
+        line-height: 1.6;
+        padding-top: 80px;
+        padding-bottom: 50px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUYỂN TRANG (8 TRANG) === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background-color: var(--tea-leaves);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border-bottom: 3px solid var(--sage);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1400px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 14px;
+        color: var(--parchment);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      .nav-item.active {
+        background-color: var(--elise);
+        color: var(--tea-leaves);
+        box-shadow: 0 0 10px rgba(212, 211, 179, 0.8);
+        font-weight: 800;
+      }
+
+      /* === HEADER === */
+      header.page-header {
+        text-align: center;
+        padding: 20px 0;
+        color: var(--tea-leaves);
+      }
+
+      header.page-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      /* === TABS BUỔI HỌC === */
+      .session-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .session-tab-btn {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        border: 2px solid var(--sage);
+        padding: 10px 24px;
+        border-radius: 25px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .session-tab-btn:hover {
+        background-color: var(--elise);
+      }
+
+      .session-tab-btn.active {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+        border-color: var(--tea-leaves);
+      }
+
+      .session-content {
+        display: none;
+      }
+
+      .session-content.active {
+        display: block;
+      }
+
+      /* === SECTIONS === */
+      .section-title {
+        font-size: 1.4rem;
+        color: var(--tea-leaves);
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .list-section,
+      .practice-section {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(5px);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 40px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--parchment);
+      }
+
+      /* === PHẦN 1: LIST TỪ VỰNG === */
+      .vocab-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .vocab-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        border-left: 5px solid var(--sage);
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: all 0.3s ease;
+      }
+
+      .vocab-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .vocab-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .vocab-basic-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .vocab-num {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        font-weight: 700;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .vocab-hanzi {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        min-width: 100px;
+      }
+
+      .vocab-pinyin {
+        font-size: 1.1rem;
+        color: var(--sage);
+        font-style: italic;
+        font-weight: 700;
+        min-width: 120px;
+      }
+
+      .vocab-vietnamese {
+        font-size: 1.05rem;
+        color: var(--dark-text);
+        font-weight: 600;
+      }
+
+      .vocab-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .action-btn {
+        background-color: var(--parchment);
+        color: var(--tea-leaves);
+        border: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+      }
+
+      .action-btn:hover {
+        background-color: var(--sage);
+        color: var(--white);
+      }
+
+      .toggle-btn i {
+        transition: transform 0.3s ease;
+      }
+
+      .toggle-btn.active i {
+        transform: rotate(180deg);
+      }
+
+      /* Chi tiết mở rộng */
+      .vocab-details {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease-out,
+          padding 0.3s ease;
+        background-color: rgba(229, 220, 177, 0.25);
+        border-top: 1px dashed var(--sage);
+        padding: 0 20px;
+      }
+
+      .vocab-details.open {
+        max-height: 1000px;
+        padding: 20px;
+      }
+
+      .strokes-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .replay-btn {
+        background-color: var(--sage);
+        color: var(--white);
+        border: none;
+        padding: 6px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.2s;
+      }
+
+      .replay-btn:hover {
+        background-color: var(--tea-leaves);
+      }
+
+      .strokes-container {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+
+      .stroke-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--white);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--parchment);
+      }
+
+      .stroke-box img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+      }
+
+      .stroke-char-label {
+        font-size: 0.8rem;
+        color: var(--dark-text);
+        margin-top: 4px;
+        font-weight: 700;
+      }
+
+      .info-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        background: var(--white);
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid var(--parchment);
+      }
+
+      @media (max-width: 600px) {
+        .info-box {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .radical-info,
+      .example-info {
+        font-size: 0.95rem;
+      }
+
+      .radical-info strong,
+      .example-info strong {
+        color: var(--tea-leaves);
+      }
+
+      .example-cn {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.1rem;
+        color: var(--dark-text);
+        font-weight: 600;
+      }
+
+      .example-py {
+        color: #666;
+        font-style: italic;
+        font-size: 0.9rem;
+      }
+
+      .example-vi {
+        color: var(--dark-text);
+      }
+
+      /* === PHẦN 2: FLASHCARD === */
+      .flashcard-controls {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+      }
+
+      .shuffle-btn {
+        background-color: var(--sage);
+        color: var(--white);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: var(--shadow);
+        transition: 0.3s;
+      }
+
+      .shuffle-btn:hover {
+        background-color: var(--tea-leaves);
+        transform: translateY(-2px);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .card-container {
+        perspective: 1000px;
+        height: 180px;
+      }
+
+      .card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        cursor: pointer;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .card.flipped {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+        text-align: center;
+        border: 2px solid var(--sage);
+      }
+
+      .card-front {
+        background-color: var(--white);
+        color: var(--dark-text);
+      }
+
+      .card-front .hanzi {
+        font-family: "Noto Serif SC", serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+      }
+
+      .card-front .hint {
+        font-size: 0.75rem;
+        color: var(--sage);
+        margin-top: 8px;
+      }
+
+      .card-back {
+        background-color: var(--sage);
+        color: var(--white);
+        transform: rotateY(180deg);
+        border-color: var(--sage);
+      }
+
+      .card-back .pinyin {
+        font-size: 1.2rem;
+        color: var(--brie);
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .card-back .meaning {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--white);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CỐ ĐỊNH CHUYỂN TRANG (ĐỦ 8 TRANG) -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item active">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-graduation-cap"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>HỌC TỪ VỰNG TIẾNG TRUNG</h1>
+      </header>
+
+      <!-- TABS CHỌN BUỔI HỌC -->
+      <div class="session-tabs">
+        <button class="session-tab-btn active" onclick="switchSession(1)">
+          <i class="fa-solid fa-calendar-day"></i> Buổi 1
+        </button>
+        <button class="session-tab-btn" onclick="switchSession(2)">
+          <i class="fa-solid fa-calendar-day"></i> Buổi 2
+        </button>
+        <button class="session-tab-btn" onclick="switchSession(3)">
+          <i class="fa-solid fa-calendar-day"></i> Buổi 3
+        </button>
+      </div>
+
+      <!-- BUỔI 1 -->
+      <div id="session-1" class="session-content active">
+        <section class="list-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-book-open"></i> Buổi 1: Danh Sách Từ Vựng (1 -
+            13)
+          </h2>
+          <div class="vocab-list" id="vocabContainer-1"></div>
+        </section>
+
+        <section class="practice-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-clone"></i> Buổi 1: Luyện Tập Flashcard
+          </h2>
+          <div class="flashcard-controls">
+            <button class="shuffle-btn" onclick="shuffleCards(1)">
+              <i class="fa-solid fa-shuffle"></i> Trộn Flashcard
+            </button>
+          </div>
+          <div class="cards-grid" id="cardsGrid-1"></div>
+        </section>
+      </div>
+
+      <!-- BUỔI 2 -->
+      <div id="session-2" class="session-content">
+        <section class="list-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-book-open"></i> Buổi 2: Danh Sách Từ Vựng (14
+            - 26)
+          </h2>
+          <div class="vocab-list" id="vocabContainer-2"></div>
+        </section>
+
+        <section class="practice-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-clone"></i> Buổi 2: Luyện Tập Flashcard
+          </h2>
+          <div class="flashcard-controls">
+            <button class="shuffle-btn" onclick="shuffleCards(2)">
+              <i class="fa-solid fa-shuffle"></i> Trộn Flashcard
+            </button>
+          </div>
+          <div class="cards-grid" id="cardsGrid-2"></div>
+        </section>
+      </div>
+
+      <!-- BUỔI 3 -->
+      <div id="session-3" class="session-content">
+        <section class="list-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-book-open"></i> Buổi 3: Danh Sách Từ Vựng (27
+            - 39)
+          </h2>
+          <div class="vocab-list" id="vocabContainer-3"></div>
+        </section>
+
+        <section class="practice-section">
+          <h2 class="section-title">
+            <i class="fa-solid fa-clone"></i> Buổi 3: Luyện Tập Flashcard
+          </h2>
+          <div class="flashcard-controls">
+            <button class="shuffle-btn" onclick="shuffleCards(3)">
+              <i class="fa-solid fa-shuffle"></i> Trộn Flashcard
+            </button>
+          </div>
+          <div class="cards-grid" id="cardsGrid-3"></div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // DỮ LIỆU TỪ VỰNG ĐẦY ĐỦ 39 TỪ (CHIA THÀNH 3 BUỔI, MỖI BUỔI 13 TỪ EQUAL)
+      const allVocabData = [
+        // === BUỔI 1 (TỪ 1 - 13) ===
+        {
+          id: 1,
+          session: 1,
+          hanzi: "经历",
+          pinyin: "jīnglì",
+          meaning: "Trải qua, kinh nghiệm",
+          radical: "• <b>经</b>: Bộ Mịch (纟) | <b>历</b>: Bộ Xưởng (厂)",
+          exampleCn: "这是我第一次有这样的经历。",
+          examplePy: "Zhè shì wǒ dì yī cì yǒu zhèyàng de jīnglì.",
+          exampleVi: "Đây là lần đầu tiên tôi có trải nghiệm này.",
+        },
+        {
+          id: 2,
+          session: 1,
+          hanzi: "过",
+          pinyin: "guò",
+          meaning: "Qua, từng (trợ từ động thái)",
+          radical: "• <b>过</b>: Bộ Sước (⻌) - Đi lại.",
+          exampleCn: "我去过中国。",
+          examplePy: "Wǒ qùguò Zhōngguó.",
+          exampleVi: "Tôi từng đi Trung Quốc.",
+        },
+        {
+          id: 3,
+          session: 1,
+          hanzi: "住院",
+          pinyin: "zhù yuàn",
+          meaning: "Nằm viện, nhập viện",
+          radical: "• <b>住</b>: Bộ Nhân (亻) | <b>院</b>: Bộ Phụ (阝)",
+          exampleCn: "他生病了，需要住院。",
+          examplePy: "Tā shēngbìng le, xūyào zhùyuàn.",
+          exampleVi: "Anh ấy bị bệnh, cần phải nhập viện.",
+        },
+        {
+          id: 4,
+          session: 1,
+          hanzi: "中医",
+          pinyin: "zhōngyī",
+          meaning: "Đông y, y học cổ truyền",
+          radical: "• <b>中</b>: Bộ Côn (丨) | <b>医</b>: Bộ Phương (匚)",
+          exampleCn: "我想去看中医。",
+          examplePy: "Wǒ xiǎng qù kàn zhōngyī.",
+          exampleVi: "Tôi muốn đi khám Đông y.",
+        },
+        {
+          id: 5,
+          session: 1,
+          hanzi: "苦",
+          pinyin: "kǔ",
+          meaning: "Đắng, khổ",
+          radical: "• <b>苦</b>: Bộ Thảo (艹) - Cây cỏ.",
+          exampleCn: "中药很苦。",
+          examplePy: "Zhōngyào hěn kǔ.",
+          exampleVi: "Thuốc Bắc rất đắng.",
+        },
+        {
+          id: 6,
+          session: 1,
+          hanzi: "中成药",
+          pinyin: "zhōngchéngyào",
+          meaning: "Thuốc Đông y thành phẩm",
+          radical: "• <b>成</b>: Bộ Gốc (戈) | <b>药</b>: Bộ Thảo (艹)",
+          exampleCn: "吃中成药比较方便。",
+          examplePy: "Chī zhōngchéngyào bǐjiào fāngbiàn.",
+          exampleVi: "Uống thuốc Đông y chế sẵn tiện hơn.",
+        },
+        {
+          id: 7,
+          session: 1,
+          hanzi: "甜",
+          pinyin: "tián",
+          meaning: "Ngọt",
+          radical: "• <b>甜</b>: Bộ Cam (甘) - Ngọt.",
+          exampleCn: "这个西瓜很甜。",
+          examplePy: "Zhège xīguā hěn tián.",
+          exampleVi: "Quả dưa hấu này rất ngọt.",
+        },
+        {
+          id: 8,
+          session: 1,
+          hanzi: "摸",
+          pinyin: "mō",
+          meaning: "Sờ, nắn, bắt (mạch)",
+          radical: "• <b>摸</b>: Bộ Thủ (扌) - Tay.",
+          exampleCn: "医生摸了摸他的脉。",
+          examplePy: "Yīshēng mōle mō tā de mài.",
+          exampleVi: "Bác sĩ bắt mạch cho anh ấy.",
+        },
+        {
+          id: 9,
+          session: 1,
+          hanzi: "脉",
+          pinyin: "mài",
+          meaning: "Mạch",
+          radical: "• <b>脉</b>: Bộ Nhục (月) - Cơ thể.",
+          exampleCn: "把脉是中医诊病的方法。",
+          examplePy: "Bǎ mài shì zhōngyī zhěnbìng de fāngfǎ.",
+          exampleVi: "Bắt mạch là cách chẩn bệnh của Đông y.",
+        },
+        {
+          id: 10,
+          session: 1,
+          hanzi: "药方",
+          pinyin: "yàofāng",
+          meaning: "Đơn thuốc, bài thuốc",
+          radical: "• <b>药</b>: Bộ Thảo (艹) | <b>方</b>: Bộ Phương (方)",
+          exampleCn: "医生开了一个药方。",
+          examplePy: "Yīshēng kāile yī gè yàofāng.",
+          exampleVi: "Bác sĩ đã kê một đơn thuốc.",
+        },
+        {
+          id: 11,
+          session: 1,
+          hanzi: "按摩",
+          pinyin: "ànmó",
+          meaning: "Mát-xa, xoa bóp",
+          radical: "• <b>按</b>: Bộ Thủ (扌) | <b>摩</b>: Bộ Thủ (手)",
+          exampleCn: "按摩可以缓解疲劳。",
+          examplePy: "Ànmó kěyǐ huǎnjiě píláo.",
+          exampleVi: "Mát-xa giúp bớt mệt mỏi.",
+        },
+        {
+          id: 12,
+          session: 1,
+          hanzi: "针灸",
+          pinyin: "zhēnjiǔ",
+          meaning: "Châm cứu",
+          radical: "• <b>针</b>: Bộ Kim (金) | <b>灸</b>: Bộ Hỏa (火)",
+          exampleCn: "针灸是神奇的疗法。",
+          examplePy: "Zhēnjiǔ shì shénqí de liáofǎ.",
+          exampleVi: "Châm cứu là liệu pháp kỳ diệu.",
+        },
+        {
+          id: 13,
+          session: 1,
+          hanzi: "方法",
+          pinyin: "fāngfǎ",
+          meaning: "Phương pháp, cách thức",
+          radical: "• <b>方</b>: Bộ Phương (方) | <b>法</b>: Bộ Thủy (氵)",
+          exampleCn: "这个方法很有用。",
+          examplePy: "Zhège fāngfǎ hěn yǒuyòng.",
+          exampleVi: "Phương pháp này rất hữu ích.",
+        },
+
+        // === BUỔI 2 (TỪ 14 - 26) ===
+        {
+          id: 14,
+          session: 2,
+          hanzi: "治",
+          pinyin: "zhì",
+          meaning: "Chữa, trị (bệnh)",
+          radical: "• <b>治</b>: Bộ Thủy (氵) - Nước.",
+          exampleCn: "这种药能治感冒。",
+          examplePy: "Zhè zhǒng yào néng zhì gǎnmào.",
+          exampleVi: "Thuốc này chữa được cảm cúm.",
+        },
+        {
+          id: 15,
+          session: 2,
+          hanzi: "扎针",
+          pinyin: "zhā zhēn",
+          meaning: "Châm kim, tiêm",
+          radical: "• <b>扎</b>: Bộ Thủ (扌) | <b>针</b>: Bộ Kim (钅)",
+          exampleCn: "扎针的时候有点儿疼。",
+          examplePy: "Zhā zhēn de shíhou yǒudiǎnr téng.",
+          exampleVi: "Khâu châm kim có chút đau.",
+        },
+        {
+          id: 16,
+          session: 2,
+          hanzi: "细",
+          pinyin: "xì",
+          meaning: "Nhỏ, mịn, mảnh",
+          radical: "• <b>细</b>: Bộ Mịch (纟) - Sợi tơ.",
+          exampleCn: "针灸用的针非常细。",
+          examplePy: "Zhēnjiǔ yòng de zhēn fēicháng xì.",
+          exampleVi: "Kim châm cứu rất mảnh.",
+        },
+        {
+          id: 17,
+          session: 2,
+          hanzi: "曾经",
+          pinyin: "céngjīng",
+          meaning: "Đã từng",
+          radical: "• <b>曾</b>: Bộ Viết (曰) | <b>经</b>: Bộ Mịch (纟)",
+          exampleCn: "我曾经在北京住过。",
+          examplePy: "Wǒ céngjīng zài Běijīng zhùguo.",
+          exampleVi: "Tôi từng sống ở Bắc Kinh.",
+        },
+        {
+          id: 18,
+          session: 2,
+          hanzi: "好",
+          pinyin: "hǎo",
+          meaning: "Khỏi (bệnh), xong",
+          radical: "• <b>好</b>: Bộ Nữ (女) và Bộ Tử (子).",
+          exampleCn: "我的病已经好了。",
+          examplePy: "Wǒ de bìng yǐjīng hǎole.",
+          exampleVi: "Bệnh của tôi đã khỏi rồi.",
+        },
+        {
+          id: 19,
+          session: 2,
+          hanzi: "烤鸭",
+          pinyin: "kǎoyā",
+          meaning: "Vịt quay",
+          radical: "• <b>烤</b>: Bộ Hỏa (火) | <b>鸭</b>: Bộ Điểu (鸟)",
+          exampleCn: "北京烤鸭非常有名。",
+          examplePy: "Běijīng kǎoyā fēicháng yǒumíng.",
+          exampleVi: "Vịt quay Bắc Kinh rất nổi tiếng.",
+        },
+        {
+          id: 20,
+          session: 2,
+          hanzi: "烤",
+          pinyin: "kǎo",
+          meaning: "Nướng, quay",
+          radical: "• <b>烤</b>: Bộ Hỏa (火) - Lửa.",
+          exampleCn: "我们去烤肉吧。",
+          examplePy: "Wǒmen qù kǎoròu ba.",
+          exampleVi: "Chúng ta đi ăn đồ nướng đi.",
+        },
+        {
+          id: 21,
+          session: 2,
+          hanzi: "第",
+          pinyin: "dì",
+          meaning: "Thứ (thứ tự)",
+          radical: "• <b>第</b>: Bộ Trúc (竹) - Tre trúc.",
+          exampleCn: "这是我第一次吃烤鸭。",
+          examplePy: "Zhè shì wǒ dì yī cì chī kǎoyā.",
+          exampleVi: "Đây là lần đầu tôi ăn vịt quay.",
+        },
+        {
+          id: 22,
+          session: 2,
+          hanzi: "中餐",
+          pinyin: "zhōngcān",
+          meaning: "Món ăn Trung Quốc",
+          radical: "• <b>餐</b>: Bộ Thực (食) - Ăn uống.",
+          exampleCn: "你习惯吃中餐了吗？",
+          examplePy: "Nǐ xíguàn chī zhōngcān le ma?",
+          exampleVi: "Bạn quen ăn đồ Trung Quốc chưa?",
+        },
+        {
+          id: 23,
+          session: 2,
+          hanzi: "白薯",
+          pinyin: "báishǔ",
+          meaning: "Khoai lang",
+          radical: "• <b>白</b>: Bộ Bạch (白) | <b>薯</b>: Bộ Thảo (艹)",
+          exampleCn: "烤白薯很香甜。",
+          examplePy: "Kǎo báishǔ hěn xiāngtián.",
+          exampleVi: "Khoai lang nướng rất thơm ngọt.",
+        },
+        {
+          id: 24,
+          session: 2,
+          hanzi: "糖葫芦",
+          pinyin: "tánghúlu",
+          meaning: "Kẹo hồ lô",
+          radical: "• <b>糖</b>: Bộ Mễ (米) | <b>葫</b>: Bộ Thảo (艹)",
+          exampleCn: "我喜欢吃冰糖葫芦。",
+          examplePy: "Wǒ xǐhuan chī bīngtánghúlu.",
+          exampleVi: "Tôi thích ăn kẹo hồ lô.",
+        },
+        {
+          id: 25,
+          session: 2,
+          hanzi: "糖",
+          pinyin: "táng",
+          meaning: "Đường, kẹo",
+          radical: "• <b>糖</b>: Bộ Mễ (米) - Thực phẩm.",
+          exampleCn: "吃太多糖不好。",
+          examplePy: "Chī tài duō táng bù hǎo.",
+          exampleVi: "Ăn quá nhiều đường không tốt.",
+        },
+        {
+          id: 26,
+          session: 2,
+          hanzi: "什么的",
+          pinyin: "shénmede",
+          meaning: "Vân vân, các loại",
+          radical: "• <b>什</b>: Bộ Nhân (亻) | <b>么</b>: Bộ Mót (幺)",
+          exampleCn: "买点水果、饮料什么的。",
+          examplePy: "Mǎi diǎn shuǐguǒ, yǐnliào shénmede.",
+          exampleVi: "Mua ít hoa quả, nước uống vân vân.",
+        },
+
+        // === BUỔI 3 (TỪ 27 - 39) ===
+        {
+          id: 27,
+          session: 3,
+          hanzi: "亲耳",
+          pinyin: "qīn ěr",
+          meaning: "Tận tai (nghe)",
+          radical: "• <b>亲</b>: Bộ Lập (立) | <b>耳</b>: Bộ Nhĩ (耳)",
+          exampleCn: "这是我亲耳听到的。",
+          examplePy: "Zhè shì wǒ qīn ěr tīngdào de.",
+          exampleVi: "Đây là điều chính tai tôi nghe thấy.",
+        },
+        {
+          id: 28,
+          session: 3,
+          hanzi: "钢琴",
+          pinyin: "gāngqín",
+          meaning: "Đàn Piano (dương cầm)",
+          radical: "• <b>钢</b>: Bộ Kim (钅) | <b>琴</b>: Bộ Ngọc (王)",
+          exampleCn: "她会弹钢琴。",
+          examplePy: "Tā huì tán gāngqín.",
+          exampleVi: "Cô ấy biết đánh đàn piano.",
+        },
+        {
+          id: 29,
+          session: 3,
+          hanzi: "...家",
+          pinyin: "jiā",
+          meaning: "Nhà (chuyên gia, nghệ sĩ)",
+          radical: "• <b>家</b>: Bộ Miên (宀) - Mái nhà.",
+          exampleCn: "音乐家 / 艺术家。",
+          examplePy: "Yīnyuèjiā / Yìshùjiā.",
+          exampleVi: "Nhà âm nhạc / Nghệ sĩ.",
+        },
+        {
+          id: 30,
+          session: 3,
+          hanzi: "演奏",
+          pinyin: "yǎnzòu",
+          meaning: "Biểu diễn, tấu nhạc",
+          radical: "• <b>演</b>: Bộ Thủy (氵) | <b>奏</b>: Bộ Đại (大)",
+          exampleCn: "他们正在演奏名曲。",
+          examplePy: "Tāmen zhèngzài yǎnzòu míngqǔ.",
+          exampleVi: "Họ đang trình diễn nhạc khúc.",
+        },
+        {
+          id: 31,
+          session: 3,
+          hanzi: "极了",
+          pinyin: "jí le",
+          meaning: "Cực kỳ, rất...",
+          radical: "• <b>极</b>: Bộ Mộc (木) - Cây.",
+          exampleCn: "这个曲子好听极了。",
+          examplePy: "Zhège qǔzi hǎotīng jí le.",
+          exampleVi: "Bản nhạc này nghe hay cực kỳ.",
+        },
+        {
+          id: 32,
+          session: 3,
+          hanzi: "小提琴",
+          pinyin: "xiǎotíqín",
+          meaning: "Đàn Violin (vĩ cầm)",
+          radical:
+            "• <b>小</b>: Bộ Tiểu | <b>提</b>: Bộ Thủ | <b>琴</b>: Bộ Ngọc",
+          exampleCn: "拉小提琴。",
+          examplePy: "Lā xiǎotíqín.",
+          exampleVi: "Kéo đàn violin.",
+        },
+        {
+          id: 33,
+          session: 3,
+          hanzi: "协奏曲",
+          pinyin: "xiézòuqǔ",
+          meaning: "Bản hòa tấu, concerto",
+          radical:
+            "• <b>协</b>: Bộ Thập | <b>奏</b>: Bộ Đại | <b>曲</b>: Bộ Viết",
+          exampleCn: "小提琴协奏曲《梁祝》。",
+          examplePy: "Xiǎotíqín xiézòuqǔ 'Liáng Zhù'.",
+          exampleVi: "Bản concerto violin 'Lương Chúc'.",
+        },
+        {
+          id: 34,
+          session: 3,
+          hanzi: "曲",
+          pinyin: "qǔ",
+          meaning: "Khúc, bài hát, điệu nhạc",
+          radical: "• <b>曲</b>: Bộ Viết (曰) - Khúc nhạc.",
+          exampleCn: "乐曲 / 歌曲。",
+          examplePy: "Yuèqǔ / Gēqǔ.",
+          exampleVi: "Nhạc khúc / Ca khúc.",
+        },
+        {
+          id: 35,
+          session: 3,
+          hanzi: "好听",
+          pinyin: "hǎotīng",
+          meaning: "Hay (nghe)",
+          radical: "• <b>好</b>: Bộ Nữ | <b>听</b>: Bộ Khẩu",
+          exampleCn: "这首歌真好听。",
+          examplePy: "Zhè shǒu gē zhēn hǎotīng.",
+          exampleVi: "Bài hát này thật hay.",
+        },
+        {
+          id: 36,
+          session: 3,
+          hanzi: "还",
+          pinyin: "huán",
+          meaning: "Trả lại",
+          radical: "• <b>还</b>: Bộ Sước (辶) - Trở về.",
+          exampleCn: "还书 / 还钱。",
+          examplePy: "Huán shū / Huán qián.",
+          exampleVi: "Trả sách / Trả tiền.",
+        },
+        {
+          id: 37,
+          session: 3,
+          hanzi: "嘛",
+          pinyin: "ma",
+          meaning: "Trợ từ ngữ khí (mà)",
+          radical: "• <b>嘛</b>: Bộ Khẩu (口) - Trợ từ.",
+          exampleCn: "慢慢来嘛。",
+          examplePy: "Mànmàn lái ma.",
+          exampleVi: "Từ từ làm mà.",
+        },
+        {
+          id: 38,
+          session: 3,
+          hanzi: "哈尔滨",
+          pinyin: "Hā'ěrbīn",
+          meaning: "Cáp Nhĩ Tân (Địa danh)",
+          radical: "• Danh từ riêng địa danh nổi tiếng phía Bắc.",
+          exampleCn: "我去过哈尔滨。",
+          examplePy: "Wǒ qùguo Hā'ěrbīn.",
+          exampleVi: "Tôi từng đi Cáp Nhĩ Tân.",
+        },
+        {
+          id: 39,
+          session: 3,
+          hanzi: "海南岛",
+          pinyin: "Hǎinándǎo",
+          meaning: "Đảo Hải Nam (Địa danh)",
+          radical: "• Danh từ riêng đảo phía Nam Trung Quốc.",
+          exampleCn: "海南岛风景很美。",
+          examplePy: "Hǎinándǎo fēngjǐng hěn měi.",
+          exampleVi: "Phong cảnh đảo Hải Nam rất đẹp.",
+        },
+      ];
+
+      // BIẾN LƯU FLASHCARD THEO BUỔI
+      let currentFlashcards = {
+        1: allVocabData.filter((item) => item.session === 1),
+        2: allVocabData.filter((item) => item.session === 2),
+        3: allVocabData.filter((item) => item.session === 3),
+      };
+
+      // CHUYỂN BUỔI HỌC
+      function switchSession(sessionNum) {
+        document.querySelectorAll(".session-tab-btn").forEach((btn, index) => {
+          btn.classList.toggle("active", index === sessionNum - 1);
+        });
+        document
+          .querySelectorAll(".session-content")
+          .forEach((content, index) => {
+            content.classList.toggle("active", index === sessionNum - 1);
+          });
+      }
+
+      // RENDER DANH SÁCH TỪ VỰNG THEO BUỔI
+      function renderVocabLists() {
+        [1, 2, 3].forEach((sessionNum) => {
+          const container = document.getElementById(
+            `vocabContainer-${sessionNum}`,
+          );
+          const list = allVocabData.filter(
+            (item) => item.session === sessionNum,
+          );
+          container.innerHTML = "";
+
+          list.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "vocab-card";
+
+            const chars = item.hanzi.replace(/[^一-龥]/g, "").split("");
+            let strokeBoxesHtml = "";
+
+            chars.forEach((char) => {
+              const svgUrl = `https://raw.githubusercontent.com/skishore/makemeahanzi/master/svgs/${char.charCodeAt(0)}.svg`;
+              strokeBoxesHtml += `
+                <div class="stroke-box">
+                  <img id="stroke-${item.id}-${char.charCodeAt(0)}" data-src="${svgUrl}" alt="${char}">
+                  <span class="stroke-char-label">Chữ ${char}</span>
+                </div>
+              `;
+            });
+
+            card.innerHTML = `
+              <div class="vocab-row" onclick="toggleDetails(${item.id})">
+                <div class="vocab-basic-info">
+                  <span class="vocab-num">${item.id}</span>
+                  <span class="vocab-hanzi">${item.hanzi}</span>
+                  <span class="vocab-pinyin">${item.pinyin}</span>
+                  <span class="vocab-vietnamese">${item.meaning}</span>
+                </div>
+                <div class="vocab-actions">
+                  <button class="action-btn speaker-btn" onclick="speakHanzi(event, '${item.hanzi}')" title="Phát âm">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                  <button class="action-btn toggle-btn" id="arrow-${item.id}">
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="vocab-details" id="details-${item.id}">
+                <div class="strokes-header">
+                  <strong><i class="fa-solid fa-pen-nib"></i> Thứ tự viết chữ Hán:</strong>
+                  <button class="replay-btn" onclick="replayStrokes(event, ${item.id})">
+                    <i class="fa-solid fa-rotate-right"></i> Replay
+                  </button>
+                </div>
+                <div class="strokes-container">
+                  ${strokeBoxesHtml}
+                </div>
+                <div class="info-box">
+                  <div class="radical-info">
+                    <strong>Phân tích bộ thủ:</strong><br>${item.radical}
+                  </div>
+                  <div class="example-info">
+                    <strong>Ví dụ:</strong>
+                    <div class="example-cn">${item.exampleCn}</div>
+                    <div class="example-py">${item.examplePy}</div>
+                    <div class="example-vi">${item.exampleVi}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        });
+      }
+
+      // RENDER FLASHCARDS THEO BUỔI
+      function renderFlashcards(sessionNum) {
+        const grid = document.getElementById(`cardsGrid-${sessionNum}`);
+        grid.innerHTML = "";
+
+        currentFlashcards[sessionNum].forEach((item) => {
+          const cardContainer = document.createElement("div");
+          cardContainer.className = "card-container";
+
+          cardContainer.innerHTML = `
+            <div class="card" onclick="this.classList.toggle('flipped')">
+              <div class="card-face card-front">
+                <div class="hanzi">${item.hanzi}</div>
+                <div class="hint">Nhấp để lật mặt sau</div>
+              </div>
+              <div class="card-face card-back">
+                <div class="pinyin">${item.pinyin}</div>
+                <div class="meaning">${item.meaning}</div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(cardContainer);
+        });
+      }
+
+      // TRỘN FLASHCARD THEO BUỔI
+      function shuffleCards(sessionNum) {
+        let arr = currentFlashcards[sessionNum];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        renderFlashcards(sessionNum);
+      }
+
+      // BẬT / TẮT CHI TIẾT
+      function toggleDetails(id) {
+        const details = document.getElementById(`details-${id}`);
+        const arrow = document.getElementById(`arrow-${id}`);
+        const isOpen = details.classList.contains("open");
+
+        if (isOpen) {
+          details.classList.remove("open");
+          arrow.classList.remove("active");
+        } else {
+          details.classList.add("open");
+          arrow.classList.add("active");
+          loadStrokes(id);
+        }
+      }
+
+      // NẠP HOẠT HỌA NÉT VẼ
+      function loadStrokes(id) {
+        const details = document.getElementById(`details-${id}`);
+        const imgs = details.querySelectorAll(".stroke-box img");
+        imgs.forEach((img) => {
+          const src = img.getAttribute("data-src");
+          img.src = src + "?t=" + new Date().getTime();
+        });
+      }
+
+      function replayStrokes(event, id) {
+        event.stopPropagation();
+        loadStrokes(id);
+      }
+
+      // PHÁT ÂM TIẾNG TRUNG
+      function speakHanzi(event, text) {
+        event.stopPropagation();
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const cleanText = text.replace(/\./g, "");
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          utterance.lang = "zh-CN";
+          utterance.rate = 0.8;
+          window.speechSynthesis.speak(utterance);
+        } else {
+          alert("Trình duyệt của bạn không hỗ trợ phát âm!");
+        }
+      }
+
+      // TẢI TRANG HỌC
+      window.onload = function () {
+        renderVocabLists();
+        [1, 2, 3].forEach((s) => renderFlashcards(s));
+      };
+    </script>
+  </body>
+</html>

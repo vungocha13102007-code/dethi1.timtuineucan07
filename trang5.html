@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài Tập Tiếng Trung - Trang 5</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ==========================================================
+         BẢNG MÀU THEME PALETTE
+         ========================================================== */
+      :root {
+        --tea-leaves: #4e5138;
+        --sage: #80926f;
+        --elise: #d4d3b3;
+        --parchment: #dfdac2;
+        --brie: #e5dcb1;
+
+        --text-dark: #2c3021;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.96);
+        --shadow: 0 8px 25px rgba(78, 81, 56, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: var(--parchment);
+        color: var(--text-dark);
+        line-height: 1.6;
+        padding-top: 85px;
+        padding-bottom: 60px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 25px 20px;
+      }
+
+      /* === BANNER CỐ ĐỊNH CHUẨN === */
+      .fixed-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        background-color: #4b5239;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 15px;
+        max-width: 1300px;
+        overflow-x: auto;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .nav-item.active {
+        background-color: #7d936e;
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* === HEADER PAGE === */
+      header.page-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 10px 0;
+      }
+
+      header.page-header h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--tea-leaves);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      header.page-header p {
+        color: var(--sage);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-top: 5px;
+      }
+
+      /* === CARDS EXERCISE & GRAMMAR === */
+      .exercise-card,
+      .grammar-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--sage);
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .exercise-header {
+        background-color: var(--white);
+        padding: 18px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        user-select: none;
+        transition: background 0.2s ease;
+      }
+
+      .exercise-card.open .exercise-header {
+        border-bottom-color: var(--elise);
+      }
+
+      .exercise-header:hover {
+        background-color: var(--brie);
+      }
+
+      .ex-tag {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .ex-title {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-left: 10px;
+      }
+
+      .toggle-icon {
+        color: var(--tea-leaves);
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .exercise-card.open .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .exercise-body {
+        display: none;
+        padding: 24px;
+      }
+
+      .exercise-card.open .exercise-body {
+        display: block;
+      }
+
+      /* === TOOLBAR & TIMER === */
+      .exercise-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--white);
+        padding: 12px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border: 1px solid var(--sage);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .timer-box {
+        font-weight: 800;
+        color: var(--tea-leaves);
+        font-size: 1.05rem;
+      }
+
+      .btn-action {
+        background-color: var(--tea-leaves);
+        color: var(--white);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-action:hover {
+        background-color: #383a28;
+      }
+
+      .btn-start {
+        background-color: var(--sage);
+      }
+
+      .btn-start:hover {
+        background-color: #677758;
+      }
+
+      /* === WORD BANK === */
+      .word-bank {
+        background-color: var(--white);
+        border: 2px dashed var(--sage);
+        padding: 14px 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+        text-align: center;
+        line-height: 1.8;
+      }
+
+      .cn-text {
+        font-family: "Noto Serif SC", serif;
+      }
+
+      /* === QUESTIONS LIST === */
+      .q-item {
+        background-color: var(--white);
+        padding: 16px 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 5px solid var(--sage);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      }
+
+      .q-text {
+        font-size: 1.15rem;
+        color: var(--text-dark);
+        line-height: 1.8;
+      }
+
+      .q-input {
+        width: 110px;
+        padding: 4px 8px;
+        border: 2px solid var(--sage);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: center;
+        color: var(--text-dark);
+        outline: none;
+        background-color: var(--brie);
+      }
+
+      .q-input:focus {
+        border-color: var(--tea-leaves);
+        background-color: var(--white);
+      }
+
+      /* === EXPLANATION BOX === */
+      .explanation-box {
+        display: none;
+        margin-top: 25px;
+        background-color: rgba(229, 220, 177, 0.3);
+        border: 2px solid var(--sage);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .exp-item {
+        background-color: var(--white);
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border: 1px solid var(--elise);
+      }
+
+      .ans-correct {
+        color: var(--tea-leaves);
+        font-weight: 800;
+      }
+
+      .exp-pinyin {
+        color: var(--sage);
+        font-style: italic;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .exp-trans {
+        color: var(--text-dark);
+        font-size: 0.95rem;
+      }
+
+      .exp-grammar {
+        color: #555;
+        font-size: 0.9rem;
+        margin-top: 3px;
+      }
+
+      /* === GRAMMAR SECTION STYLES === */
+      .grammar-section-title {
+        font-size: 1.5rem;
+        color: var(--tea-leaves);
+        margin: 40px 0 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .grammar-block {
+        background-color: var(--white);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border-left: 6px solid var(--sage);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+
+      .grammar-block h3 {
+        color: var(--tea-leaves);
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .grammar-block p {
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+      }
+
+      .grammar-example {
+        background-color: var(--brie);
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 8px;
+        font-size: 1rem;
+      }
+
+      .grammar-example .cn {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--tea-leaves);
+      }
+
+      .grammar-example .py {
+        color: var(--sage);
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BANNER CỐ ĐỊNH CHUYỂN TRANG -->
+    <header class="fixed-banner">
+      <nav class="nav-container">
+        <a href="trang1.html" class="nav-item">
+          <i class="fa-solid fa-book-open"></i> 1. Từ vựng
+        </a>
+        <a href="trang2.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 2. Bài khóa 1
+        </a>
+        <a href="trang3.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 3. Bài khóa 2
+        </a>
+        <a href="trang4.html" class="nav-item">
+          <i class="fa-solid fa-file-lines"></i> 4. Bài khóa 3
+        </a>
+        <a href="trang5.html" class="nav-item active">
+          <i class="fa-solid fa-pen-to-square"></i> 5. Bài tập
+        </a>
+        <a href="trang6.html" class="nav-item">
+          <i class="fa-solid fa-headphones"></i> 6. Bài nghe
+        </a>
+        <a href="trang7.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 7. VH-btvn
+        </a>
+        <a href="trang8.html" class="nav-item">
+          <i class="fa-solid fa-list-check"></i> 8. VP-btvn
+        </a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <header class="page-header">
+        <h1>
+          <i class="fa-solid fa-pen-to-square"></i> Bài Tập Tiếng Trung - Trang
+          5
+        </h1>
+        <p>Hệ Thống Luyện Tập Điền Từ & Tóm Tắt Ngữ Pháp Chi Tiết</p>
+      </header>
+
+      <!-- CONTAINER CHỨA CÁC BÀI TẬP RENDER TỪ JS -->
+      <div id="exercise-list-container"></div>
+
+      <!-- TỔNG HỢP NGỮ PHÁP (ẢNH 5 TRỞ ĐI) -->
+      <h2 class="grammar-section-title">
+        <i class="fa-solid fa-book-bookmark"></i> TỔNG HỢP NGỮ PHÁP
+      </h2>
+
+      <div class="grammar-block">
+        <h3>1. Trợ từ động thái "过" (Guo - Đã từng)</h3>
+        <p>
+          Dùng sau động từ để biểu thị một hành động hay trải nghiệm đã từng xảy
+          ra trong quá khứ và hiện tại không còn tiếp diễn.
+        </p>
+        <p><b>Khẳng định:</b> Chủ ngữ + Động từ + 过 + (Tân ngữ)</p>
+        <p><b>Phủ định:</b> Chủ ngữ + 没(有) + Động từ + 过 + (Tân ngữ)</p>
+        <div class="grammar-example">
+          <div class="cn">我吃过中药。</div>
+          <div class="py">Wǒ chī guo zhōngyào.</div>
+          <div><i>(Tôi đã từng uống thuốc Bắc.)</i></div>
+        </div>
+        <div class="grammar-example">
+          <div class="cn">我没有针灸过。</div>
+          <div class="py">Wǒ méiyǒu zhēnjiǔ guo.</div>
+          <div><i>(Tôi chưa từng châm cứu.)</i></div>
+        </div>
+      </div>
+
+      <div class="grammar-block">
+        <h3>2. Bổ ngữ động lượng: 次, 遍 (Cì, Biàn)</h3>
+        <p>Dùng để chỉ số lần thực hiện của hành động.</p>
+        <p><b>次 (cì):</b> Chỉ số lần chung chung của hành động.</p>
+        <p>
+          <b>遍 (biàn):</b> Chỉ toàn bộ quá trình thực hiện hành động từ đầu đến
+          cuối.
+        </p>
+        <div class="grammar-example">
+          <div class="cn">这个电影我看过三次。</div>
+          <div class="py">Zhège diànyǐng wǒ kàn guo sān cì.</div>
+          <div><i>(Bộ phim này tôi đã xem 3 lần.)</i></div>
+        </div>
+        <div class="grammar-example">
+          <div class="cn">请你再说一遍。</div>
+          <div class="py">Qǐng nǐ zài shuō yí biàn.</div>
+          <div><i>(Xin vui lòng nói lại một lần nữa từ đầu đến cuối.)</i></div>
+        </div>
+      </div>
+
+      <div class="grammar-block">
+        <h3>3. Cấu trúc câu chữ 把 (Bǎ)</h3>
+        <p>
+          Dùng để nhấn mạnh tác động của chủ ngữ lên tân ngữ làm cho tân ngữ có
+          sự thay đổi hoặc dịch chuyển vị trí.
+        </p>
+        <p>
+          <b>Cấu trúc:</b> Chủ ngữ + 把 + Tân ngữ + Động từ + Thành phần khác
+          (到/在/给...)
+        </p>
+        <div class="grammar-example">
+          <div class="cn">卖家可以把你买的东西寄到你家。</div>
+          <div class="py">Màijiā kěyǐ bǎ nǐ mǎi de dōngxi jì dào nǐ jiā.</div>
+          <div><i>(Người bán có thể gửi đồ bạn mua đến tận nhà bạn.)</i></div>
+        </div>
+      </div>
+
+      <div class="grammar-block">
+        <h3>4. Phó từ "并" (Bìng) nhấn mạnh phủ định</h3>
+        <p>
+          Đứng trước "不" hoặc "没" để nhấn mạnh sự phủ định, thường dùng khi
+          bác bỏ một ý kiến hoặc thực tế khác với dự đoán/quảng cáo.
+        </p>
+        <div class="grammar-example">
+          <div class="cn">很多东西并不像广告上说的那么好。</div>
+          <div class="py">
+            Hěn duō dōngxi bìng bù xiàng guǎnggào shàng shuō de nàme hǎo.
+          </div>
+          <div><i>(Rất nhiều thứ không hề tốt như quảng cáo nói.)</i></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const exercisesData = [
+        {
+          id: 1,
+          tag: "Bài tập 1",
+          title:
+            "Điền vào chỗ trống (准时, 声, 麻烦, 拿, 参观, 去, 顺便, 清楚, 要求, 大约)",
+          wordBank:
+            "准时 &nbsp;&nbsp; 声 &nbsp;&nbsp; 麻烦 &nbsp;&nbsp; 拿 &nbsp;&nbsp; 参观 &nbsp;&nbsp; 去 &nbsp;&nbsp; 顺便 &nbsp;&nbsp; 清楚 &nbsp;&nbsp; 要求 &nbsp;&nbsp; 大约",
+          questions: [
+            {
+              id: "1_1",
+              text: "(1) …… 你给我带一封信去，好吗？",
+              answer: "麻烦",
+              pinyin: "Máfan nǐ gěi wǒ dài yì fēng xìn qù, hǎo ma?",
+              trans: "Làm phiền bạn mang giúp tôi một bức thư đi, được không?",
+              grammar:
+                "Dùng 麻烦 (máfan - phiền/làm phiền) ở đầu câu để nhờ vả một cách lịch sự.",
+            },
+            {
+              id: "1_2",
+              text: "(2) 林老师到台湾开教学研讨会 …… 了。",
+              answer: "去",
+              pinyin: "Lín lǎoshī dào Táiwān kāi jiàoxué yántǎohuì qù le.",
+              trans: "Thầy Lâm đã đi Đài Loan dự hội thảo giảng dạy rồi.",
+              grammar: "Cấu trúc Đến đâu làm gì: 到 + Địa điểm + Động từ + 去.",
+            },
+            {
+              id: "1_3",
+              text: "(3) 到了以后，给我打个电话，或者发个短信，说 …… ，“我到了”。",
+              answer: "声",
+              pinyin:
+                "Dào le yǐhòu, gěi wǒ dǎ gè diànhuà, huòzhě fā gè duǎnxìn, shuō shēng, “wǒ dào le”.",
+              trans:
+                "Đến nơi rồi thì gọi điện hoặc nhắn tin nói một tiếng 'Tớ đến rồi nhé'.",
+              grammar:
+                "Lượng từ 声 (shēng) dùng cho âm thanh/lời nói: 说一声 (nói một tiếng).",
+            },
+            {
+              id: "1_4",
+              text: "(4) 这个房间里很脏，你快去 …… 一张湿布来擦擦。",
+              answer: "拿",
+              pinyin:
+                "Zhège fángjiān lǐ hěn zāng, nǐ kuài qù ná yì zhāng shībù lái cāca.",
+              trans:
+                "Trong phòng này rất bẩn, bạn mau đi lấy một chiếc khăn ẩm ra lau đi.",
+              grammar: "Động từ 拿 (ná - cầm/lấy).",
+            },
+            {
+              id: "1_5",
+              text: "(5) 你哪儿不舒服？说 …… 点儿，我好给你下药。",
+              answer: "清楚",
+              pinyin:
+                "Nǐ nǎr bù shūfu? Shuō qīngchu diǎnr, wǒ hǎo gěi nǐ xià yào.",
+              trans:
+                "Bạn không khỏe ở đâu? Nói rõ ràng chút đi để tôi tiện kê thuốc cho bạn.",
+              grammar:
+                "Tính từ 清楚 (qīngchu - rõ ràng) làm bổ ngữ kết quả cho động từ 说.",
+            },
+          ],
+        },
+        {
+          id: 2,
+          tag: "Bài tập 2",
+          title: "Điền vào chỗ trống (Trang tiếp - Các từ còn lại)",
+          wordBank:
+            "准时 &nbsp;&nbsp; 参观 &nbsp;&nbsp; 顺便 &nbsp;&nbsp; 要求 &nbsp;&nbsp; 大约",
+          questions: [
+            {
+              id: "2_1",
+              text: "(6) 咱们学校要对学生的身体健康状况提出一些 …… 。",
+              answer: "要求",
+              pinyin:
+                "Zánmen xuéxiào yào duì xuésheng de shēntǐ jiànkāng zhuàngkuàng tíchū yìxiē yāoqiú.",
+              trans:
+                "Trường chúng ta cần đưa ra một số yêu cầu đối với tình trạng sức khỏe của học sinh.",
+              grammar:
+                "Danh từ 要求 (yāoqiú - yêu cầu) đi kèm động từ 提出 (đưa ra).",
+            },
+            {
+              id: "2_2",
+              text: "(7) 听说北京开通了“奥运专线”地铁，咱们哪天也去 …… 一下？",
+              answer: "参观",
+              pinyin:
+                "Tīngshuō Běijīng kāitōng le “Àoyùn zhuānxiàn” dìtiě, zánmen nǎ tiān yě qù cānguān yíxià?",
+              trans:
+                "Nghe nói Bắc Kinh đã mở tuyến tàu điện ngầm chuyên dụng Olympic, hôm nào chúng mình cũng đi tham quan chút đi?",
+              grammar: "Động từ 参观 (cānguān - tham quan).",
+            },
+            {
+              id: "2_3",
+              text: "(8) 老师说，明天的集合时间是上午八点，大家一定要 …… 到。",
+              answer: "准时",
+              pinyin:
+                "Lǎoshī shuō, míngtiān de jíhé shíjiān shì shàngwǔ bā diǎn, dàjiā yídìng yào zhǔnshí dào.",
+              trans:
+                "Thầy giáo nói thời gian tập hợp sáng mai là 8 giờ, mọi người nhất định phải đến đúng giờ.",
+              grammar: "Phó từ/Tính từ 准时 (zhǔnshí - đúng giờ).",
+            },
+            {
+              id: "2_4",
+              text: "(9) 明天你出去办事，给妈妈 …… 买点儿水果回来。",
+              answer: "顺便",
+              pinyin:
+                "Míngtiān nǐ chūqù bàn shì, gěi māma shùnbiàn mǎi diǎnr shuǐguǒ huílái.",
+              trans:
+                "Ngày mai con ra ngoài làm việc, nhân tiện mua chút hoa quả về cho mẹ nhé.",
+              grammar: "Phó từ 顺便 (shùnbiàn - nhân tiện/tiện thể).",
+            },
+            {
+              id: "2_5",
+              text: "(10) 坐飞机从北京到上海 …… 需要两个小时。",
+              answer: "大约",
+              pinyin:
+                "Zuò fēijī cóng Běijīng dào Shànghǎi dàyuē xūyào liǎng gè xiǎoshí.",
+              trans:
+                "Đi máy bay từ Bắc Kinh đến Thượng Hải khoảng mất hai tiếng đồng hồ.",
+              grammar: "Phó từ 大约 (dàyuē - khoảng chừng/ước chừng).",
+            },
+          ],
+        },
+        {
+          id: 3,
+          tag: "Bài tập 3",
+          title: "Điền vào chỗ trống (打折, 保证, 流行, 顺便, 考虑)",
+          wordBank:
+            "打折 &nbsp;&nbsp; 保证 &nbsp;&nbsp; 流行 &nbsp;&nbsp; 顺便 &nbsp;&nbsp; 考虑",
+          questions: [
+            {
+              id: "3_1",
+              text: "(1) A: 你的普通话说得真好！\n    B: 谢谢！为了 …… 发音准确，我每天都听录音。",
+              answer: "保证",
+              pinyin:
+                "Wèile bǎozhèng fāyīn zhǔnquè, wǒ měitiān dōu tīng lùyīn.",
+              trans:
+                "Cảm ơn! Để bảo đảm phát âm chuẩn xác, mỗi ngày tôi đều nghe băng ghi âm.",
+              grammar: "Động từ 保证 (bǎozhèng - bảo đảm).",
+            },
+            {
+              id: "3_2",
+              text: "(2) A: 这条裙子今年很 …… ，你穿蓝色最好看。\n    B: 是吗？那我买两条。",
+              answer: "流行",
+              pinyin:
+                "Zhè tiáo qúnzi jīnnián hěn liúxíng, nǐ chuān lán sè zuì hǎokàn.",
+              trans:
+                "Chiếc váy này năm nay rất thịnh hành, bạn mặc màu xanh lam là đẹp nhất đấy.",
+              grammar: "Tính từ 流行 (liúxíng - thịnh hành/phổ biến).",
+            },
+            {
+              id: "3_3",
+              text: "(3) A: 经理，我选好了，您看这两个人哪个更合适？\n    B: 我先看看，然后再 …… 。",
+              answer: "考虑",
+              pinyin: "Wǒ xiān kànkan, ránhòu zài kǎolǜ.",
+              trans: "Tôi xem qua đã, sau đó mới cân nhắc.",
+              grammar: "Động từ 考虑 (kǎolǜ - cân nhắc/suy xét).",
+            },
+            {
+              id: "3_4",
+              text: "(4) A: 这件衣服正在 …… ，真便宜！\n    B: 质量看起来也不错。",
+              answer: "打折",
+              pinyin: "Zhè jiàn yīfu zhèngzài dǎ zhé, zhēn piányi!",
+              trans: "Bộ quần áo này đang giảm giá, rẻ thật đấy!",
+              grammar: "Động từ 打折 (dǎ zhé - giảm giá).",
+            },
+            {
+              id: "3_5",
+              text: "(5) A: 我要出去一趟，去买点儿东西。\n    B: 你去超市吗？ …… 帮我买包盐吧。",
+              answer: "顺便",
+              pinyin: "Nǐ qù chāoshì ma? Shùnbiàn bāng wǒ mǎi bāo yán ba.",
+              trans: "Bạn đi siêu thị à? Nhân tiện mua giúp tớ gói muối nhé.",
+              grammar: "Phó từ 顺便 (shùnbiàn - tiện thể).",
+            },
+          ],
+        },
+        {
+          id: 4,
+          tag: "Bài tập 4",
+          title: "Điền vào chỗ trống (实际, 获得, 优点, 邀请, 甚至)",
+          wordBank:
+            "实际 &nbsp;&nbsp; 获得 &nbsp;&nbsp; 优点 &nbsp;&nbsp; 邀请 &nbsp;&nbsp; 甚至",
+          questions: [
+            {
+              id: "4_1",
+              text: "(1) A: 王教授，听说您下个月要来我们学校作报告？\n    B: 是的，我收到了你们学校的 …… 。",
+              answer: "邀请",
+              pinyin: "Shì de, wǒ shōudào le nǐmen xuéxiào de yāoqǐng.",
+              trans: "Vâng, tôi đã nhận được lời mời từ trường của các bạn.",
+              grammar: "Danh từ/Động từ 邀请 (yāoqǐng - lời mời/mời).",
+            },
+            {
+              id: "4_2",
+              text: "(2) A: 祝贺你 …… 了全校比赛的第一名！\n    B: 谢谢！主要是老师教得好。",
+              answer: "获得",
+              pinyin: "Zhùhè nǐ huòdé le quánxiào bǐsài de dì-yī míng!",
+              trans:
+                "Chúc mừng bạn đã giành được vị trí thứ nhất cuộc thi toàn trường!",
+              grammar: "Động từ 获得 (huòdé - giành được/đạt được).",
+            },
+            {
+              id: "4_3",
+              text: "(3) A: 你觉得张经理这个人怎么样？\n    B: 他很有能力，但 …… 上他也有不少缺点。",
+              answer: "实际",
+              pinyin:
+                "Tā hěn yǒu nénglì, dàn shíjì shang tā yě yǒu bù shǎo quēdiǎn.",
+              trans:
+                "Anh ấy rất có năng lực, nhưng trên thực tế anh ấy cũng có không ít khuyết điểm.",
+              grammar: "Danh từ 实际 (shíjì - thực tế) trong cụm 实际上.",
+            },
+            {
+              id: "4_4",
+              text: "(4) A: 这篇文章写得怎么样？\n    B: 很不错，有很多 …… ，值得大家学习。",
+              answer: "优点",
+              pinyin: "Hěn búcuò, yǒu hěn duō yōudiǎn, zhídé dàjiā xuéxí.",
+              trans: "Rất ổn, có rất nhiều ưu điểm, đáng để mọi người học tập.",
+              grammar: "Danh từ 优点 (yōudiǎn - ưu điểm).",
+            },
+            {
+              id: "4_5",
+              text: "(5) A: 这个电影太感人了！\n    B: 是啊，很多人都哭了， …… 连男孩子都流泪了。",
+              answer: "甚至",
+              pinyin:
+                "Shì a, hěn duō rén dōu kū le, shènzhì lián nánháizi dōu liú lèi le.",
+              trans:
+                "Đúng vậy, rất nhiều người đều khóc, thậm chí đến cả con trai cũng rơi nước mắt.",
+              grammar:
+                "Phó từ/Liên từ 甚至 (shènzhì - thậm chí) nhấn mạnh mức độ.",
+            },
+          ],
+        },
+      ];
+
+      const timers = {};
+
+      function renderExercises() {
+        const container = document.getElementById("exercise-list-container");
+        container.innerHTML = "";
+
+        exercisesData.forEach((ex) => {
+          const card = document.createElement("div");
+          card.className = "exercise-card";
+          card.id = `ex-card-${ex.id}`;
+
+          let html = `
+            <div class="exercise-header" onclick="toggleExercise(${ex.id})">
+                <div>
+                    <span class="ex-tag">${ex.tag}</span>
+                    <strong class="ex-title">${ex.title}</strong>
+                </div>
+                <span class="toggle-icon" id="icon-${ex.id}"><i class="fa-solid fa-chevron-down"></i></span>
+            </div>
+            <div class="exercise-body">
+                <div class="exercise-toolbar">
+                    <div class="timer-box" id="timer-${ex.id}"><i class="fa-regular fa-clock"></i> Thời gian: 05:00</div>
+                    <div>
+                        <button class="btn-action btn-start" id="btn-start-${ex.id}" onclick="startTimer(${ex.id})">Bắt đầu làm bài</button>
+                        <button class="btn-action" onclick="checkAnswers(${ex.id})"><i class="fa-solid fa-check-double"></i> Kiểm tra đáp án</button>
+                    </div>
+                </div>
+            `;
+
+          if (ex.wordBank) {
+            html += `<div class="word-bank"><b>[ Từ gợi ý / Lựa chọn ]</b><br>${ex.wordBank}</div>`;
+          }
+
+          html += `<div class="question-list">`;
+          ex.questions.forEach((q) => {
+            const formattedText = q.text.replace(
+              /……/g,
+              `<input type="text" class="q-input" data-qid="${q.id}" placeholder="?">`,
+            );
+            html += `
+                <div class="q-item">
+                    <div class="q-text cn-text">${formattedText}</div>
+                </div>
+            `;
+          });
+          html += `</div>`;
+
+          html += `
+                <div class="explanation-box" id="exp-${ex.id}">
+                    <h4 style="color: var(--tea-leaves); margin-top: 0; font-size: 1.1rem;"><i class="fa-solid fa-lightbulb"></i> ĐÁP ÁN & GIẢI THÍCH CHI TIẾT:</h4>
+                    <div id="exp-list-${ex.id}"></div>
+                </div>
+            </div>`;
+
+          card.innerHTML = html;
+          container.appendChild(card);
+        });
+      }
+
+      function toggleExercise(id) {
+        const card = document.getElementById(`ex-card-${id}`);
+        card.classList.toggle("open");
+      }
+
+      function startTimer(exId) {
+        if (timers[exId]) clearInterval(timers[exId]);
+
+        let duration = 5 * 60;
+        const display = document.getElementById(`timer-${exId}`);
+        const btnStart = document.getElementById(`btn-start-${exId}`);
+        btnStart.innerText = "Làm lại";
+
+        timers[exId] = setInterval(() => {
+          let minutes = parseInt(duration / 60, 10);
+          let seconds = parseInt(duration % 60, 10);
+
+          minutes = minutes < 10 ? "0" + minutes : minutes;
+          seconds = seconds < 10 ? "0" + seconds : seconds;
+
+          display.innerHTML = `<i class="fa-regular fa-clock"></i> Thời gian: ${minutes}:${seconds}`;
+
+          if (--duration < 0) {
+            clearInterval(timers[exId]);
+            display.innerHTML = `<i class="fa-solid fa-hourglass-end"></i> Hết giờ làm bài!`;
+            alert(
+              `Bài tập ${exId} đã hết thời gian! Hệ thống sẽ hiển thị lời giải chi tiết.`,
+            );
+            checkAnswers(exId);
+          }
+        }, 1000);
+      }
+
+      function checkAnswers(exId) {
+        const ex = exercisesData.find((e) => e.id === exId);
+        if (!ex) return;
+
+        const expBox = document.getElementById(`exp-${exId}`);
+        const expList = document.getElementById(`exp-list-${exId}`);
+        expList.innerHTML = "";
+
+        ex.questions.forEach((q) => {
+          const item = document.createElement("div");
+          item.className = "exp-item";
+          item.innerHTML = `
+            <div><span class="ans-correct">Đáp án chuẩn:</span> <strong style="color: var(--tea-leaves); font-size: 1.1rem;">${q.answer}</strong></div>
+            <div class="exp-pinyin"><b>Pinyin:</b> ${q.pinyin}</div>
+            <div class="exp-trans"><b>Dịch nghĩa:</b> ${q.trans}</div>
+            <div class="exp-grammar"><b>Giải thích:</b> ${q.grammar}</div>
+          `;
+          expList.appendChild(item);
+        });
+
+        expBox.style.display = "block";
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderExercises();
+      });
+    </script>
+  </body>
+</html>
